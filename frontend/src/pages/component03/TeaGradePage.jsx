@@ -605,13 +605,6 @@ export default function TeaGradePage() {
         </div>
       </header>
 
-      {/* Scope Transparency Banner */}
-      <div className="model-architecture-banner">
-        <span className="architecture-tag">Component 03 Scope</span>
-        <div>
-          <strong>Active Capabilities:</strong> Trained <strong>YOLO11 Classification Model</strong> for whole-sample tea grade categorization, <strong>Granulometric Mixed Grade Composition Analysis</strong>, <strong>Unauthorized Particle &amp; Defect Detection with Bounding Boxes</strong>, and <strong>Experimental Computer Vision Purity Analysis</strong>.
-        </div>
-      </div>
 
       {/* Error Banner */}
       {error && (
