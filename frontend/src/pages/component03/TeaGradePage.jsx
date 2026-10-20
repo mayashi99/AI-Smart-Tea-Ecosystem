@@ -558,10 +558,6 @@ export default function TeaGradePage() {
           </div>
 
           <div className="header-right-actions">
-            <div className="backend-status-pill">
-              <span className={`status-dot ${backendOnline ? 'online' : 'offline'}`} />
-              <span>{backendOnline ? 'FastAPI & YOLO11 Online' : 'Connecting Engine...'}</span>
-            </div>
             <button
               type="button"
               className="header-guide-btn"
