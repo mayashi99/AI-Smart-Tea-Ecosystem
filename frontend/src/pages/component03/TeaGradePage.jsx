@@ -400,6 +400,7 @@ export default function TeaGradePage() {
       const result = await response.json()
       if (result.success) {
         setMixedResult(result)
+        setActiveTab('mixture')
         triggerToast(`Mixture analysis: ${result.mix_status}`)
       } else {
         throw new Error(result.error || 'Failed to analyze mixed grade composition.')
@@ -411,7 +412,9 @@ export default function TeaGradePage() {
         msg.toLowerCase().includes('invalid image') ||
         msg.toLowerCase().includes('portrait') ||
         msg.toLowerCase().includes('tea leaf') ||
-        msg.toLowerCase().includes('unnatural')
+        msg.toLowerCase().includes('unnatural') ||
+        msg.toLowerCase().includes('skin') ||
+        msg.toLowerCase().includes('particles')
       ) {
         setInvalidImageError(msg)
       } else if (msg.includes('Failed to fetch')) {
@@ -1244,18 +1247,21 @@ export default function TeaGradePage() {
                           <div style={{ fontWeight: 700, color: '#1e293b', marginBottom: '0.45rem' }}>
                             Granulometric Sifting Fractions (TRI Sri Lanka Standard):
                           </div>
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem', color: '#64748b' }}>
-                            <div style={{ background: '#ffffff', padding: '0.5rem 0.75rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
-                              Fine (&lt;0.8mm): <strong style={{ color: '#0f172a' }}>{mixedResult.granulometry_metrics.fine_particles_pct}%</strong>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.65rem', color: '#64748b' }}>
+                            <div style={{ background: '#ffffff', padding: '0.5rem 0.65rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                              Dust (&lt;0.5mm): <strong style={{ color: '#0f172a' }}>{mixedResult.granulometry_metrics.dust_particles_pct ?? mixedResult.granulometry_metrics.fine_particles_pct}%</strong>
                             </div>
-                            <div style={{ background: '#ffffff', padding: '0.5rem 0.75rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
-                              Medium (~1.5mm): <strong style={{ color: '#0f172a' }}>{mixedResult.granulometry_metrics.medium_particles_pct}%</strong>
+                            <div style={{ background: '#ffffff', padding: '0.5rem 0.65rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                              Fannings (~0.8mm): <strong style={{ color: '#0f172a' }}>{mixedResult.granulometry_metrics.fannings_particles_pct ?? '0.0'}%</strong>
                             </div>
-                            <div style={{ background: '#ffffff', padding: '0.5rem 0.75rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
-                              Bold (&gt;2.2mm): <strong style={{ color: '#0f172a' }}>{mixedResult.granulometry_metrics.bold_particles_pct}%</strong>
+                            <div style={{ background: '#ffffff', padding: '0.5rem 0.65rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                              Medium Broken (~1.5mm): <strong style={{ color: '#0f172a' }}>{mixedResult.granulometry_metrics.medium_particles_pct}%</strong>
                             </div>
-                            <div style={{ background: '#ffffff', padding: '0.5rem 0.75rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
-                              Dispersion: <strong style={{ color: '#0f172a' }}>{mixedResult.granulometry_metrics.cv_dispersion}</strong>
+                            <div style={{ background: '#ffffff', padding: '0.5rem 0.65rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                              Bold Broken (&gt;2.2mm): <strong style={{ color: '#0f172a' }}>{mixedResult.granulometry_metrics.bold_particles_pct}%</strong>
+                            </div>
+                            <div style={{ background: '#ffffff', padding: '0.5rem 0.65rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                              Bimodal Index: <strong style={{ color: '#0f172a' }}>{mixedResult.granulometry_metrics.bimodal_index}</strong>
                             </div>
                           </div>
                         </div>
