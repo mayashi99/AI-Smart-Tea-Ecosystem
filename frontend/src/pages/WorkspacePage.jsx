@@ -2,8 +2,8 @@ import Icon from '../components/Icon'
 import { Link, PageHeader } from '../components/ui'
 import { navItems, workspaceRoles } from '../lib/routes'
 
-export default function WorkspacePage({ role }) {
-  const page = workspaceRoles[role]
+export default function WorkspacePage({ role = 'seller' }) {
+  const page = workspaceRoles[role] || workspaceRoles.seller
   const describe = (href) => navItems.find((item) => item.path === href)?.description
 
   return (

@@ -133,6 +133,7 @@ export default function TeaGradePage() {
           setBackendOnline(false)
         }
       } catch {
+        // Backend health check failed
         setBackendOnline(false)
       }
     }
@@ -278,7 +279,9 @@ export default function TeaGradePage() {
           if (errJson.detail) {
             errorDetail = errJson.detail
           }
-        } catch {}
+        } catch {
+          // Response body was not JSON, retain HTTP status text
+        }
         throw new Error(errorDetail)
       }
 
@@ -336,7 +339,9 @@ export default function TeaGradePage() {
           if (errJson.detail) {
             errorDetail = errJson.detail
           }
-        } catch {}
+        } catch {
+          // Response body was not JSON, retain HTTP status text
+        }
         throw new Error(errorDetail)
       }
 
@@ -393,7 +398,9 @@ export default function TeaGradePage() {
           if (errJson.detail) {
             errorDetail = errJson.detail
           }
-        } catch {}
+        } catch {
+          // Response body was not JSON, retain HTTP status text
+        }
         throw new Error(errorDetail)
       }
 
@@ -453,7 +460,9 @@ export default function TeaGradePage() {
           if (errJson.detail) {
             errorDetail = errJson.detail
           }
-        } catch {}
+        } catch {
+          // Response body was not JSON, retain HTTP status text
+        }
         throw new Error(errorDetail)
       }
 
@@ -552,6 +561,10 @@ export default function TeaGradePage() {
               <div className="header-badge-row">
                 <span className="header-system-tag">Sri Lanka Tea Board Standards</span>
                 <span className="header-system-tag">Neural CV Suite 3.0</span>
+                <span className={`header-system-tag ${backendOnline ? 'is-ready' : 'is-missing'}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <span style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', backgroundColor: backendOnline ? '#2fa865' : '#e55353' }}></span>
+                  {backendOnline ? 'AI Backend Online' : 'AI Backend Connecting...'}
+                </span>
               </div>
               <h1 className="header-title">AI Smart Tea Ecosystem</h1>
               <p className="header-subtitle">

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { Component, lazy, Suspense, useEffect } from 'react'
 import './styles.css'
 import './index.css'
 import Icon from './components/Icon'
@@ -34,6 +34,55 @@ const pages = {
   settings: SettingsPage,
 }
 
+class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { hasError: false, error: null }
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error }
+  }
+
+  componentDidCatch(error, errorInfo) {
+    console.error('UI rendering error caught by App ErrorBoundary:', error, errorInfo)
+  }
+
+  handleReset = () => {
+    this.setState({ hasError: false, error: null })
+    window.location.href = '/'
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="state-box is-page is-error">
+          <Icon name="alert" size={40} />
+          <h2>Something went wrong</h2>
+          <p>{this.state.error?.message || 'An unexpected rendering error occurred in this view.'}</p>
+          <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => this.setState({ hasError: false, error: null })}
+            >
+              Try Again
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={this.handleReset}
+            >
+              Back to Home
+            </button>
+          </div>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
 function NotFound() {
   return (
     <div className="state-box is-page">
@@ -56,9 +105,17 @@ function App() {
 
   return (
     <AppShell activeKey={route.key === 'workspace' ? 'home' : route.key}>
-      <Suspense fallback={<LoadingState label="Loading page…" />}>
-        {route.key === 'workspace' ? <WorkspacePage key={path} role={route.role} /> : Page ? <Page key={path} /> : <NotFound />}
-      </Suspense>
+      <ErrorBoundary key={path}>
+        <Suspense fallback={<LoadingState label="Loading page…" />}>
+          {route.key === 'workspace' ? (
+            <WorkspacePage key={path} role={route.role || 'seller'} />
+          ) : Page ? (
+            <Page key={path} />
+          ) : (
+            <NotFound />
+          )}
+        </Suspense>
+      </ErrorBoundary>
     </AppShell>
   )
 }
