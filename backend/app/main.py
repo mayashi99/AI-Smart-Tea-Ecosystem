@@ -1,6 +1,13 @@
 import os
+import sys
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+# Ensure backend root is in sys.path
+backend_dir = Path(__file__).resolve().parent.parent
+if str(backend_dir) not in sys.path:
+    sys.path.insert(0, str(backend_dir))
 
 # Component 03 (Tea Grade Classification, Purity, Mixed Composition & Defect Analysis)
 from app.components.component3.api import (
@@ -18,13 +25,13 @@ from app.config import CORS_ORIGINS
 
 app = FastAPI(
     title="AI Smart Tea Ecosystem API",
-    description="Backend API powering the AI Smart Tea Ecosystem for the Sri Lankan Tea Industry, including YOLO11 Tea Grade Classification, Purity Analysis, and Export Intelligence.",
+    description="Backend API powering the AI Smart Tea Ecosystem for the Sri Lankan Tea Industry, including YOLO11 Tea Grade Classification and Purity Analysis.",
     version="1.0.0",
 )
 
 # Enable CORS for frontend integration
-configured_origins = [origin.strip() for origin in os.getenv("CORS_ORIGINS", "").split(",") if origin.strip()]
-cors_origins = configured_origins if configured_origins else CORS_ORIGINS
+env_origins = [origin.strip() for origin in os.getenv("CORS_ORIGINS", "").split(",") if origin.strip()]
+cors_origins = env_origins if env_origins else CORS_ORIGINS
 
 app.add_middleware(
     CORSMiddleware,
@@ -73,3 +80,9 @@ def root():
             },
         },
     }
+
+
+if __name__ == "__main__":
+    import uvicorn
+    port = int(os.getenv("PORT", 8000))
+    uvicorn.run("app.main:app", host="0.0.0.0", port=port, reload=True)
