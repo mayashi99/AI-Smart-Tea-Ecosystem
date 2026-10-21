@@ -19,6 +19,7 @@ def validate_tea_sample_image(
     probs: Optional[Any] = None,
     min_confidence_threshold: float = 0.60,
     min_margin_threshold: float = 0.10,
+    mixed_mode: bool = False,
 ) -> Tuple[bool, Optional[str]]:
     """
     Validates whether the given image contains genuine dry tea leaf particles.
@@ -59,7 +60,15 @@ def validate_tea_sample_image(
     skin_mask = (y > 70) & (cb >= 77) & (cb <= 127) & (cr >= 133) & (cr <= 173)
     skin_ratio = float(np.sum(skin_mask)) / total_pixels
 
-    if skin_ratio > 0.075:
+    # Black tea particles are dark (typically R, G, B < 135)
+    dark_particles = (r < 135) & (g < 135) & (b < 135)
+    dark_ratio = float(np.sum(dark_particles)) / total_pixels
+
+    # Genuine tea images photographed on wooden lab tables, cardboard, or brown paper
+    # may exhibit warm background tones that match simple YCbCr skin loci.
+    # Therefore, reject if it is overwhelmingly skin tone (>75%) OR if skin tone is
+    # significant (>15%) AND lacks dark tea leaf particles (<3%).
+    if skin_ratio > 0.75 or (skin_ratio > 0.15 and dark_ratio < 0.03):
         logger.warning(f"[Validator] Rejected image: Human skin/portrait detected ({skin_ratio*100:.1f}%)")
         return (
             False,
@@ -124,7 +133,7 @@ def validate_tea_sample_image(
     # -------------------------------------------------------------
     # Check 5: Model Out-Of-Distribution (OOD) Confidence & Margin
     # -------------------------------------------------------------
-    if probs is not None:
+    if probs is not None and not mixed_mode:
         top1_conf = float(probs.top1conf)
         if top1_conf < min_confidence_threshold:
             logger.warning(

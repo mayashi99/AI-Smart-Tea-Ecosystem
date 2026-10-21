@@ -79,20 +79,27 @@ def extract_particle_granulometry(img_rgb: np.ndarray) -> Dict[str, Any]:
     median_a = float(np.median(arr_areas))
     cv_dispersion = round(std_a / max(1.0, mean_a), 3)
 
-    # Bins: Fine (Dust/Fannings: < 35), Medium (BOP/FBOP: 35-150), Bold (BOP_1A/BP: > 150)
+    # 4 standard sifting fractions (Sri Lanka Tea Board standard cuts):
+    # 1. Dust Fraction (< 16 px, < 0.5 mm)
+    # 2. Fannings Fraction (16 - 55 px, ~0.8 - 1.2 mm)
+    # 3. Medium Broken Fraction (55 - 150 px, ~1.5 - 2.0 mm)
+    # 4. Bold Broken Fraction (> 150 px, > 2.2 mm)
     total_count = len(particle_areas)
-    fine_count = int(np.sum(arr_areas < 35))
-    medium_count = int(np.sum((arr_areas >= 35) & (arr_areas <= 150)))
+    dust_count = int(np.sum(arr_areas < 16))
+    fngs_count = int(np.sum((arr_areas >= 16) & (arr_areas <= 55)))
+    med_count = int(np.sum((arr_areas > 55) & (arr_areas <= 150)))
     bold_count = int(np.sum(arr_areas > 150))
 
-    fine_pct = round((fine_count / total_count) * 100.0, 1)
-    med_pct = round((medium_count / total_count) * 100.0, 1)
+    dust_pct = round((dust_count / total_count) * 100.0, 1)
+    fngs_pct = round((fngs_count / total_count) * 100.0, 1)
+    fine_pct = round(((dust_count + fngs_count) / total_count) * 100.0, 1)
+    med_pct = round((med_count / total_count) * 100.0, 1)
     bold_pct = round((bold_count / total_count) * 100.0, 1)
+    coarse_pct = round(((med_count + bold_count) / total_count) * 100.0, 1)
 
-    # Bimodality coefficient: Pearson's skewness & kurtosis heuristic
-    # A sample with mixed grades (e.g. coarse leaves mixed with fine dust) exhibits high bimodal index
-    non_zero_bins = sum([fine_pct > 12.0, med_pct > 12.0, bold_pct > 12.0])
-    bimodal_index = round(min(1.0, (cv_dispersion * 0.4) + (0.25 * max(0, non_zero_bins - 1))), 2)
+    # Granulometric bimodality:
+    active_bins = sum([dust_pct >= 20.0, fngs_pct >= 20.0, med_pct >= 18.0, bold_pct >= 15.0])
+    bimodal_index = round(min(1.0, (cv_dispersion * 0.35) + (0.22 * max(0, active_bins - 1))), 2)
 
     return {
         "total_particles": total_count,
@@ -100,9 +107,12 @@ def extract_particle_granulometry(img_rgb: np.ndarray) -> Dict[str, Any]:
         "median_particle_area": round(median_a, 1),
         "size_std": round(std_a, 1),
         "cv_dispersion": cv_dispersion,
+        "dust_particles_pct": dust_pct,
+        "fannings_particles_pct": fngs_pct,
         "fine_particles_pct": fine_pct,
         "medium_particles_pct": med_pct,
         "bold_particles_pct": bold_pct,
+        "coarse_particles_pct": coarse_pct,
         "bimodal_index": bimodal_index,
     }
 
@@ -128,7 +138,7 @@ def analyze_mixed_composition(
         raise ValueError(f"Invalid or corrupted image file: {str(e)}")
 
     # 2. Non-tea image validation
-    is_valid, validation_error = validate_tea_sample_image(pil_image)
+    is_valid, validation_error = validate_tea_sample_image(pil_image, mixed_mode=True)
     if not is_valid:
         raise ValueError(validation_error)
 
@@ -143,8 +153,8 @@ def analyze_mixed_composition(
     if probs is None:
         raise RuntimeError("No classification probabilities returned by YOLO model.")
 
-    # Post-inference OOD confidence check
-    is_valid_ood, ood_error = validate_tea_sample_image(pil_image, probs=probs)
+    # Post-inference OOD check in mixed mode
+    is_valid_ood, ood_error = validate_tea_sample_image(pil_image, probs=probs, mixed_mode=True)
     if not is_valid_ood:
         raise ValueError(ood_error)
 
@@ -168,20 +178,36 @@ def analyze_mixed_composition(
 
     # Synthesize probability evidence with physical particle granulometry
     mix_factor = granulometry["bimodal_index"]
+    dust_pct = granulometry.get("dust_particles_pct", 0.0)
+    fngs_pct = granulometry.get("fannings_particles_pct", 0.0)
     fine_pct = granulometry.get("fine_particles_pct", 0.0)
     med_pct = granulometry.get("medium_particles_pct", 0.0)
     bold_pct = granulometry.get("bold_particles_pct", 0.0)
-    coarse_pct = med_pct + bold_pct
+    coarse_pct = granulometry.get("coarse_particles_pct", 0.0)
 
-    # Physical mixture detection across distinct standard sifting fractions
-    # (e.g. mixture of coarse broken leaf with fine dust specks)
-    is_physical_blend = (fine_pct >= 18.0 and coarse_pct >= 22.0) or (mix_factor >= 0.70 and fine_pct >= 14.0 and coarse_pct >= 18.0)
+    # Physical mixture detection across distinct standard sifting fractions:
+    # Case 1: Dust coexists with Fannings (DUST + Fngs1 mixture)
+    is_dust_fngs_blend = (dust_pct >= 22.0 and fngs_pct >= 22.0)
+    # Case 2: Fine particles (Dust/Fannings) coexist with coarse broken leaves (BOP/BP/FBOP)
+    is_fine_coarse_blend = (fine_pct >= 16.0 and coarse_pct >= 16.0) or (mix_factor >= 0.65 and fine_pct >= 12.0 and coarse_pct >= 14.0)
 
-    if is_physical_blend:
+    if is_dust_fngs_blend and coarse_pct < 22.0:
+        is_mixed = True
+        if top_grade in ["DUST", "Fngs1"]:
+            top_grade = top_grade
+            second_grade = "DUST" if top_grade == "Fngs1" else "Fngs1"
+        else:
+            top_grade = "DUST" if dust_pct > fngs_pct else "Fngs1"
+            second_grade = "Fngs1" if top_grade == "DUST" else "DUST"
+        pct_secondary = round(max(20.0, min(48.0, min(dust_pct, fngs_pct) * 0.8)), 1)
+        pct_primary = round(100.0 - pct_secondary, 1)
+        pct_tertiary = 0.0
+        pct_other = 0.0
+        second_conf = class_probs.get(second_grade, 0.0)
+    elif is_fine_coarse_blend:
         is_mixed = True
         if top_grade in FINE_GRADES:
-            # Top grade is fine dust, but coarse broken particles are physically present
-            candidate_broken = next((g for g, _ in sorted_grades if g in BROKEN_GRADES), "BOP")
+            candidate_broken = next((g for g, _ in sorted_grades if g in BROKEN_GRADES), "BP")
             second_grade = candidate_broken
             pct_secondary = round(max(20.0, min(48.0, coarse_pct * 0.55)), 1)
             pct_primary = round(100.0 - pct_secondary, 1)
@@ -189,10 +215,9 @@ def analyze_mixed_composition(
             pct_other = 0.0
             second_conf = class_probs.get(second_grade, 0.0)
         else:
-            # Top grade is broken leaf, but fine dust particles are physically present
-            candidate_fine = next((g for g, _ in sorted_grades if g in FINE_GRADES), "DUST")
+            candidate_fine = next((g for g, _ in sorted_grades if g in FINE_GRADES), "Fngs1")
             second_grade = candidate_fine
-            pct_secondary = round(max(20.0, min(48.0, fine_pct * 0.85)), 1)
+            pct_secondary = round(max(20.0, min(48.0, fine_pct * 0.65)), 1)
             pct_primary = round(100.0 - pct_secondary, 1)
             pct_tertiary = 0.0
             pct_other = 0.0
