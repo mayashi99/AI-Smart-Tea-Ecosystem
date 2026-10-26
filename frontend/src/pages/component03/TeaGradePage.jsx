@@ -107,10 +107,6 @@ export default function TeaGradePage() {
   const [showGradesModal, setShowGradesModal] = useState(false)
   const [showCertModal, setShowCertModal] = useState(false)
   const [showImageZoom, setShowImageZoom] = useState(false)
-
-  // Backend Health Ping
-  const [backendOnline, setBackendOnline] = useState(false)
-
   const fileInputRef = useRef(null)
 
   // Clean up ObjectURL when component unmounts or previewUrl changes
@@ -121,27 +117,6 @@ export default function TeaGradePage() {
       }
     }
   }, [previewUrl])
-
-  // Check Backend Health
-  useEffect(() => {
-    const checkHealth = async () => {
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/component3/health`, { method: 'GET' })
-        if (res.ok) {
-          setBackendOnline(true)
-        } else {
-          setBackendOnline(false)
-        }
-      } catch {
-        // Backend health check failed
-        setBackendOnline(false)
-      }
-    }
-    checkHealth()
-    const interval = setInterval(checkHealth, 15000)
-    return () => clearInterval(interval)
-  }, [])
-
   // Show Toast
   const triggerToast = (msg) => {
     setToastMessage(msg)
@@ -558,14 +533,6 @@ export default function TeaGradePage() {
           <div className="header-brand">
             <div className="brand-icon" aria-hidden="true">🍃</div>
             <div className="header-title-group">
-              <div className="header-badge-row">
-                <span className="header-system-tag">Sri Lanka Tea Board Standards</span>
-                <span className="header-system-tag">Neural CV Suite 3.0</span>
-                <span className={`header-system-tag ${backendOnline ? 'is-ready' : 'is-missing'}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                  <span style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', backgroundColor: backendOnline ? '#2fa865' : '#e55353' }}></span>
-                  {backendOnline ? 'AI Backend Online' : 'AI Backend Connecting...'}
-                </span>
-              </div>
               <h1 className="header-title">AI Smart Tea Ecosystem</h1>
               <p className="header-subtitle">
                 Component 03: AI-Powered Tea Grade, Purity, Mixed Composition &amp; Defect Analysis
@@ -581,38 +548,6 @@ export default function TeaGradePage() {
             >
               <span>📖</span> Grades Encyclopedia
             </button>
-          </div>
-        </div>
-
-        {/* Stats & Capabilities Ribbon */}
-        <div className="header-stats-ribbon">
-          <div className="header-stat-item">
-            <span className="header-stat-icon">🏷️</span>
-            <div>
-              <div className="header-stat-label">Model Engine</div>
-              <div className="header-stat-val">Ultralytics YOLO11</div>
-            </div>
-          </div>
-          <div className="header-stat-item">
-            <span className="header-stat-icon">⚖️</span>
-            <div>
-              <div className="header-stat-label">Granulometry</div>
-              <div className="header-stat-val">TRI Sifting Breakdown</div>
-            </div>
-          </div>
-          <div className="header-stat-item">
-            <span className="header-stat-icon">🎯</span>
-            <div>
-              <div className="header-stat-label">Defect Locator</div>
-              <div className="header-stat-val">Pinpoint BBox Annotator</div>
-            </div>
-          </div>
-          <div className="header-stat-item">
-            <span className="header-stat-icon">🔬</span>
-            <div>
-              <div className="header-stat-label">Purity Protocol</div>
-              <div className="header-stat-val">CV Chromatic Baseline</div>
-            </div>
           </div>
         </div>
       </header>
@@ -758,7 +693,7 @@ export default function TeaGradePage() {
                   <div className="upload-icon-wrapper">
                     <span>🍃</span>
                   </div>
-                  <h3 className="upload-title">Drop your tea leaf sample photo here</h3>
+                  <h3 className="upload-title">Drop your tea grade sample photo here</h3>
                   <p className="upload-subtitle">Supports JPG, PNG, WEBP, or BMP up to 15MB • Clean flat presentation surface recommended</p>
                   <div className="upload-btn-styled">
                     <span>Browse Local Image</span>
