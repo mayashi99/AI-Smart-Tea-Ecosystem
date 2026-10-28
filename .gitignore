@@ -7,15 +7,15 @@ venv/
 .env/
 .venv312/
 .venv*/
+ 
 
-.env
+__pycache__/
+*.py[cod]
+
 /backend/.env
-.env.*
 !.env.example
 
 
-.env
-.env.*
 !.env.example
 backend/.env
 
@@ -51,3 +51,4 @@ backend/.env
 backend/.env
 
 backend/.env
+config.bat
