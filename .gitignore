@@ -39,7 +39,6 @@
 # SECRETS AND TEMPORARY FILES
 # ========================================
 
-**/.env
 **/.env.local
 **/*.log
 __pycache__/
@@ -52,14 +51,10 @@ venv/
 .venv312/
 .venv*/
 
-.env
 /backend/.env
-.env.*
 !.env.example
 
 
-.env
-.env.*
 !.env.example
 backend/.env
 
@@ -92,3 +87,4 @@ backend/.env
 backend/.env
 
 backend/.env
+config.bat
