@@ -66,9 +66,6 @@ ENV/
 .venv*/
 
 # Environment variables and secrets
-.env
-.env.*
-.env.local
 !.env.example
 
 # Testing and linting caches
@@ -102,7 +99,7 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
-.vscode/
 .idea/
 *.swp
 *.swo
+config.bat
