@@ -143,6 +143,7 @@ The component focuses on using tea auction and export-related information to sup
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 The Digital Passport page records batch events (collection, processing, quality checks, packing,
 export, and receipt) in `backend/data/component04/passport_ledger.jsonl`. Every event includes the
 previous record hash and its own SHA-256 hash; `GET /api/component04/digital-passports/verify`
@@ -313,3 +314,5 @@ distribution.
 =======
 >>>>>>> ddfab2352c38bb5f856adc60d0d69d19323e9544
 >>>>>>> 2c68846819ffcb209c73142239027eaef3ac089f
+=======
+>>>>>>> 5cb2469d905f3650c0204604d25309ee3b29c2c3
