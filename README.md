@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # AI Smart Tea Ecosystem
 
 AI-powered smart tea ecosystem for the Sri Lankan tea industry.
@@ -167,7 +166,6 @@ npm run dev
 Open the Vite URL shown in the terminal, usually:
 
 - `http://localhost:5173`
-=======
 # AI Smart Tea Ecosystem — Component 03
 
 AI-powered tea grade, composition, purity, defect, and quality analysis
@@ -425,4 +423,3 @@ npm run build
 - Grad-CAM++ explainability is a proposed extension, not a confirmed current API output.
 - Component 03 focuses exclusively on tea grade and quality intelligence, separate from plantation yield and harvest intelligence.
 
->>>>>>> 3c46ed4a9a72d6f1339a1d8cf3923bfd160e88dc
