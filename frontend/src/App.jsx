@@ -1,10 +1,4 @@
-<<<<<<< HEAD
 import { Component, lazy, Suspense, useEffect } from 'react'
-import './styles.css'
-import './index.css'
-=======
-import { lazy, Suspense, useEffect } from 'react'
->>>>>>> fd92d44cf58a6cda33b3fe6f51273af66269c02c
 import Icon from './components/Icon'
 import { Link, LoadingState } from './components/ui'
 import AppShell from './layout/AppShell'
@@ -140,24 +134,6 @@ function App() {
   const isComponent02Route = component02RouteKeys.has(route.key)
 
   useEffect(() => {
-<<<<<<< HEAD
-    document.title = route.item ? `${route.item.label} · AI Smart Tea Ecosystem` : 'AI Smart Tea Ecosystem · Sri Lanka Tea Intelligence'
-  }, [route.item])
-
-  return (
-    <AppShell activeKey={route.key === 'workspace' ? 'home' : route.key}>
-      <ErrorBoundary key={path}>
-        <Suspense fallback={<LoadingState label="Loading page…" />}>
-          {route.key === 'workspace' ? (
-            <WorkspacePage key={path} role={route.role || 'seller'} />
-          ) : Page ? (
-            <Page key={path} />
-          ) : (
-            <NotFound />
-          )}
-        </Suspense>
-      </ErrorBoundary>
-=======
     const titles = { login: 'Sign in', signup: 'Create account' }
     const label = route.item?.label || titles[route.key]
     document.title = label ? `${label} · CeylonTea IQ` : 'CeylonTea IQ · Sri Lanka Tea Intelligence'
@@ -204,10 +180,17 @@ function App() {
       contentClassName={isComponent02Route ? 'is-component02 !max-w-none !p-0' : ''}
       notificationsEnabled={!isComponent02Route}
     >
-      <Suspense fallback={<LoadingState label="Loading page…" />}>
-        {route.key === 'workspace' ? <WorkspacePage key={path} role={route.role} /> : Page ? <Page key={path} /> : <NotFound />}
-      </Suspense>
->>>>>>> fd92d44cf58a6cda33b3fe6f51273af66269c02c
+      <ErrorBoundary key={path}>
+        <Suspense fallback={<LoadingState label="Loading page…" />}>
+          {route.key === 'workspace' ? (
+            <WorkspacePage key={path} role={route.role || 'seller'} />
+          ) : Page ? (
+            <Page key={path} />
+          ) : (
+            <NotFound />
+          )}
+        </Suspense>
+      </ErrorBoundary>
     </AppShell>
   )
 }

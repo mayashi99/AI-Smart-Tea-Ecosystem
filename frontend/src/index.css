@@ -1,5 +1,23 @@
-<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/* Shared Tailwind animation tokens retain the existing loading indicators. */
+@theme {
+  --animate-yield-pulse: yield-pulse 1.5s ease-in-out infinite;
+  --animate-planning-pulse: planning-pulse 1.8s ease-in-out infinite;
+
+  @keyframes yield-pulse {
+    50% {
+      opacity: .45;
+    }
+  }
+
+  @keyframes planning-pulse {
+    50% {
+      opacity: .4;
+    }
+  }
+}
 
 :root {
   --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -74,24 +92,26 @@
   --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-body {
-  font-family: var(--font-body);
-  background-color: var(--color-bg-page);
-  background-image: 
-    radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.04) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(2, 132, 199, 0.04) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.02) 0%, transparent 60%);
-  background-attachment: fixed;
-  color: var(--color-text-main);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-page);
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(2, 132, 199, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.02) 0%, transparent 60%);
+    background-attachment: fixed;
+    color: var(--color-text-main);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
 }
 
 /* App Wrapper */
@@ -267,8 +287,15 @@ body {
 }
 
 @keyframes pulseRing {
-  0% { transform: scale(0.7); opacity: 0.8; }
-  100% { transform: scale(1.6); opacity: 0; }
+  0% {
+    transform: scale(0.7);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
 }
 
 .status-dot.offline {
@@ -798,8 +825,14 @@ body {
 }
 
 @keyframes shine {
-  0% { transform: translateX(-100%) rotate(25deg); }
-  20%, 100% { transform: translateX(100%) rotate(25deg); }
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+
+  20%,
+  100% {
+    transform: translateX(100%) rotate(25deg);
+  }
 }
 
 .btn-run-all:hover:not(:disabled) {
@@ -917,7 +950,9 @@ body {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .loading-text {
@@ -1796,8 +1831,15 @@ body {
 }
 
 @keyframes slideDown {
-  from { opacity: 0; transform: translateY(-12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .invalid-image-card-header {
@@ -1965,8 +2007,13 @@ body {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .modal-content {
@@ -1982,8 +2029,15 @@ body {
 }
 
 @keyframes popIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .modal-header {
@@ -2123,8 +2177,15 @@ body {
 }
 
 @keyframes slideUpToast {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Footer */
@@ -2180,14 +2241,4 @@ body {
   .cert-grid {
     grid-template-columns: 1fr;
   }
-=======
-@import "tailwindcss";
-
-/* Shared Tailwind animation tokens retain the existing loading indicators. */
-@theme {
-  --animate-yield-pulse: yield-pulse 1.5s ease-in-out infinite;
-  --animate-planning-pulse: planning-pulse 1.8s ease-in-out infinite;
-  @keyframes yield-pulse { 50% { opacity: .45; } }
-  @keyframes planning-pulse { 50% { opacity: .4; } }
->>>>>>> fd92d44cf58a6cda33b3fe6f51273af66269c02c
 }
