@@ -175,15 +175,6 @@ export default function HomePage() {
       <section className="home-hero panel role-home-hero designed-home-hero">
         <img className="hero-image" src={homeHeroImage} alt="" aria-hidden="true" />
         <div className="home-hero-copy">
-<<<<<<< HEAD
-          <p className="eyebrow">TeaExportAI · Sri Lanka Tea Intelligence</p>
-          <h1>{greeting()}{firstName ? `, ${firstName}` : ''}</h1>
-          <p>Export planning, market intelligence and trusted batch traceability for Sri Lankan tea — powered by ML demand and auction price forecasts.</p>
-          <div className="button-row">
-            <Link className="btn btn-primary" to="/tea-grade"><Icon name="leaf" size={18} />Tea Grade &amp; Quality AI</Link>
-            <Link className="btn btn-secondary" to="/export-readiness"><Icon name="clipboard" size={18} />Check export readiness</Link>
-            <Link className="btn btn-secondary" to="/demand-forecast"><Icon name="trend" size={18} />Demand forecast</Link>
-=======
           <p className="eyebrow">CeylonTea IQ · Sri Lanka Tea Intelligence</p>
           <h1>{timeGreeting()}, {user?.display_name || 'Tea Export Partner'}</h1>
           <p>{roleIntros[role] || 'Welcome to the Sri Lanka tea export intelligence workspace.'}</p>
@@ -198,7 +189,6 @@ export default function HomePage() {
                         : item.label}
               </Link>
             ))}
->>>>>>> fd92d44cf58a6cda33b3fe6f51273af66269c02c
           </div>
           <span className="chip role-badge">{roleLabels[role]}</span>
         </div>

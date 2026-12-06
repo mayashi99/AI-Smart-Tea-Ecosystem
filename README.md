@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-# AI Smart Tea Ecosystem
-=======
 # CeylonTea IQ
->>>>>>> fd92d44cf58a6cda33b3fe6f51273af66269c02c
 
 Ceylon tea intelligence platform for forecasting, export planning, market analysis, readiness, and traceability.
 
@@ -155,7 +151,6 @@ npm run dev
 Open the Vite URL shown in the terminal, usually:
 
 - `http://localhost:5173`
-<<<<<<< HEAD
 # AI Smart Tea Ecosystem — Component 03
 
 AI-powered tea grade, composition, purity, defect, and quality analysis
@@ -413,5 +408,3 @@ npm run build
 - Grad-CAM++ explainability is a proposed extension, not a confirmed current API output.
 - Component 03 focuses exclusively on tea grade and quality intelligence, separate from plantation yield and harvest intelligence.
 
-=======
->>>>>>> fd92d44cf58a6cda33b3fe6f51273af66269c02c
