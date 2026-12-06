@@ -20,10 +20,18 @@
     "react": "^19.2.7",
     "react-chartjs-2": "^5.3.1",
     "react-dom": "^19.2.7",
+<<<<<<< HEAD
+=======
+    "react-router-dom": "^7.18.2",
+>>>>>>> fd92d44cf58a6cda33b3fe6f51273af66269c02c
     "recharts": "^3.9.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+<<<<<<< HEAD
+=======
+    "@tailwindcss/vite": "^4.3.3",
+>>>>>>> fd92d44cf58a6cda33b3fe6f51273af66269c02c
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
@@ -31,6 +39,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
+<<<<<<< HEAD
+=======
+    "tailwindcss": "^4.3.3",
+>>>>>>> fd92d44cf58a6cda33b3fe6f51273af66269c02c
     "vite": "^8.1.1"
   }
 }

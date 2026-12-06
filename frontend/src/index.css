@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
@@ -2179,4 +2180,14 @@ body {
   .cert-grid {
     grid-template-columns: 1fr;
   }
+=======
+@import "tailwindcss";
+
+/* Shared Tailwind animation tokens retain the existing loading indicators. */
+@theme {
+  --animate-yield-pulse: yield-pulse 1.5s ease-in-out infinite;
+  --animate-planning-pulse: planning-pulse 1.8s ease-in-out infinite;
+  @keyframes yield-pulse { 50% { opacity: .45; } }
+  @keyframes planning-pulse { 50% { opacity: .4; } }
+>>>>>>> fd92d44cf58a6cda33b3fe6f51273af66269c02c
 }
