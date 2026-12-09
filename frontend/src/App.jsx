@@ -11,6 +11,7 @@ import { AuthPage, PublicPassportPage } from './pages/AuthPages'
 const LandingPage = lazy(() => import('./pages/LandingPage'))
 
 const component02RouteKeys = new Set([
+  'tea-cultivation-guide',
   'plantation-hub',
   'yield-prediction',
   'yield-trends',
@@ -36,6 +37,7 @@ const PlantationHubPage = lazy(() => import('./Home/Home'))
 const YieldPredictionPage = lazy(() => import('./pages/component02/yield prediction/YieldPrediction'))
 const YieldTrendsPage = lazy(() => import('./pages/component02/yield trend/YieldTrends'))
 const HarvestQualityPage = lazy(() => import('./pages/component02/HarvestQuality/HarvestQuality'))
+const TeaCultivationGuidePage = lazy(() => import('./pages/component02/Tea Cultivation Guide/TeaCultivationGuide'))
 const PlantDensityPage = lazy(() => import('./pages/component02/PlantDensity/PlantDensity'))
 const PlantationHealthPage = lazy(() => import('./pages/component02/PlantHelth/PlantHealth'))
 const HarvestReadinessPage = lazy(() => import('./pages/component02/HarvestReadiness/HarvestReadiness'))
@@ -43,6 +45,7 @@ const IntelligentHarvestPlanningPage = lazy(() => import('./pages/component02/In
 const UserManagementPage = lazy(() => import('./pages/UserManagementPage'))
 
 const pages = {
+  'tea-cultivation-guide': TeaCultivationGuidePage,
   home: HomePage,
   dashboard: DashboardPage,
   market: MarketAnalysisPage,

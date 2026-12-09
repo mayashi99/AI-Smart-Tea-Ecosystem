@@ -45,6 +45,22 @@ const ZONE_FACTORS = {
   'Up Country': 0.87,
 }
 
+// Cultivar lists supplied for the plantation-zone recommendations.
+const ZONE_CULTIVARS = {
+  'Up Country': {
+    label: 'High Grown / Up Country',
+    cultivars: ['TRI 5001', 'TRI 5002', 'TRI 5003', 'TRI 5004', 'TRI 4034', 'TRI 4071', 'TRI 4079'],
+  },
+  'Mid Country': {
+    label: 'Mid Grown / Mid Country',
+    cultivars: ['TRI 3014', 'TRI 3017', 'TRI 3018', 'TRI 3019', 'TRI 3020', 'TRI 4046', 'TRI 4061'],
+  },
+  'Low Country': {
+    label: 'Low Grown / Low Country',
+    cultivars: ['TRI 4004', 'TRI 4014', 'TRI 4024', 'TRI 4043', 'TRI 4049', 'TRI 3022', 'TRI 5007', 'TRI 5008', 'TRI 5009', 'TRI 5010'],
+  },
+}
+
 const ROW_SPACING_METERS = 1.2
 const PLANT_SPACING_METERS = 0.75
 
@@ -149,6 +165,7 @@ function PlantDensity() {
       )
 
       setResult({
+        plantationZone,
         basePlantCount: Math.round(basePlantCount),
         terrainFactor,
         zoneFactor,
@@ -176,7 +193,6 @@ function PlantDensity() {
               <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-700">Site information</p>
               <p className="mt-1 text-sm text-slate-500">All fields are required for an accurate estimate.</p>
             </div>
-            <div className="hidden h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-lg sm:grid" aria-hidden="true">🌿</div>
           </div>
           <div className="grid gap-2.5 sm:col-span-2">
             <label className="text-sm font-bold text-slate-800" htmlFor="land-area">Total land area</label>
@@ -209,13 +225,17 @@ function PlantDensity() {
             <select
               id="plantation-zone"
               value={plantationZone}
-              onChange={(event) => setPlantationZone(event.target.value)}
+              disabled={isLoading}
+              onChange={(event) => {
+                setPlantationZone(event.target.value)
+                setResult(null)
+              }}
               className={`${fieldClass} appearance-none [background-image:linear-gradient(45deg,_transparent_50%,_#4d7c0f_50%),_linear-gradient(135deg,_#4d7c0f_50%,_transparent_50%)] [background-position:calc(100%_-_20px)_20px,_calc(100%_-_14px)_20px] [background-repeat:no-repeat] [background-size:6px_6px,_6px_6px] pr-[2.5rem]`}
             >
               <option value="">Select zone</option>
-              <option value="Low Country">Low Country</option>
-              <option value="Mid Country">Mid Country</option>
-              <option value="Up Country">Up Country</option>
+              {Object.entries(ZONE_CULTIVARS).map(([zone, { label }]) => (
+                <option key={zone} value={zone}>{label}</option>
+              ))}
             </select>
           </div>
 
@@ -248,7 +268,6 @@ function PlantDensity() {
             disabled={isLoading}
             type="submit"
           >
-            <span aria-hidden="true">{isLoading ? '◌' : '✦'}</span>
             {isLoading ? 'Calculating recommendation...' : 'Calculate recommendation'}
           </button>
         </form>
@@ -258,6 +277,25 @@ function PlantDensity() {
             className="grid gap-4 rounded-3xl border border-lime-900/10 bg-stone-50/85 p-5 shadow-2xl shadow-lime-950/10 backdrop-blur-sm sm:grid-cols-3 sm:p-7"
             aria-live="polite"
           >
+          <div className="sm:col-span-3" aria-live="polite" aria-atomic="true">
+            {ZONE_CULTIVARS[result.plantationZone] && (
+              <aside className="rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50 to-lime-50 p-5" aria-labelledby="cultivar-heading">
+                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-700">Recommended tea cultivars</p>
+                <h2 id="cultivar-heading" className="mt-1 text-lg font-black text-emerald-950">
+                  {ZONE_CULTIVARS[result.plantationZone].label}
+                </h2>
+                <p className="mt-2 text-sm text-slate-600">Cultivar recommendations for your selected plantation zone.</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {ZONE_CULTIVARS[result.plantationZone].cultivars.map((cultivar) => (
+                    <li key={cultivar} className="rounded-full border border-emerald-800/15 bg-white px-4 py-2 text-sm font-bold text-emerald-900">
+                      {cultivar}
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )}
+          </div>
+
             <div className="rounded-2xl bg-lime-100 p-4">
               <p className="mb-2 text-xs font-extrabold uppercase text-lime-950/60">
                 Base Plant Count

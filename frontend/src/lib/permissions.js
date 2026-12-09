@@ -9,6 +9,7 @@ export const roleLabels = {
 
 export const rolePageAccess = {
   admin: [
+    'tea-cultivation-guide',
     'home',
     'dashboard',
     'market',
@@ -45,6 +46,7 @@ export const rolePageAccess = {
   quality_officer: ['home', 'readiness', 'traceability', 'reports'],
   data_analyst: ['home', 'dashboard', 'market', 'forecast', 'usd-forecast', 'insights', 'reports'],
   farmer_seller: [
+    'tea-cultivation-guide',
     'home',
     'dashboard',
     'traceability',
