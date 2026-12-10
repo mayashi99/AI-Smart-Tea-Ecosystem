@@ -1,0 +1,89 @@
+Generated with the built-in image_gen tool. Each JPG is a 3 by 2 sheet of six action images. Captions and step numbers are rendered in the page; unused panels are not displayed.
+
+nursery-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: A grower inspecting healthy green tea leaves, a strong stem and side branches on a nursery plant.
+2: An intact nursery tea root ball with fine roots binding the soil, gently supported by hands.
+3: Close view of an undamaged black nursery grow bag and a compact intact tea root ball beside it.
+4: A healthy tea nursery plant separated from a wilted plant with damaged leaves on a nursery bench.
+5: A Sri Lankan grower consulting an agricultural adviser, with a nursery tea plant and a simple regional map.
+6: A simple healthy tea plant on an ivory background, spare unused panel.
+
+land-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: Hands collecting a soil sample beside a small soil test kit on tea plantation soil.
+2: A grower removing weeds and stones from a small planting site with a hand tool.
+3: A sloping tea field with clearly visible curved contour rows and shallow drainage channels.
+4: A hillside tea plot with protective ground cover and scattered shade trees retaining the soil.
+5: A grower using a measuring tape and small wooden stakes to mark spaced tea planting positions.
+6: A simple healthy tea plant on an ivory background, spare unused panel.
+
+planting-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: A freshly dug planting hole with two clearly separate piles: dark fertile topsoil and lighter subsoil.
+2: Hands using a small fork to loosen the base and sides of a planting hole, soil is crumbly with no standing water.
+3: Hands carefully peeling a black nursery bag away from a moist tea root ball, keeping the soil ball intact.
+4: Hands lowering an intact tea root ball upright into the middle of a hole, with the original soil surface level with surrounding ground.
+5: Hands gently firming dark topsoil around a newly planted tea seedling while a watering can gently waters the surrounding soil.
+6: Top oblique view of a young planted tea seedling with a ring of straw mulch and a wide clearly bare soil gap around the stem.
+
+early-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: A grower gently checking the stable upright stem and fresh leaves of a newly planted tea seedling.
+2: A hand checking soil moisture next to a young tea plant with a clear open drainage channel nearby.
+3: Hands carefully pulling small weeds out beside a young tea plant without disturbing its roots.
+4: A grower comparing the fresh green new leaves of a tea seedling while writing in a field notebook.
+5: Hands using a magnifying lens to inspect a tea leaf for small spots and insect damage.
+6: A grower inspecting new side branches and healthy growth along a row of established young tea plants.
+
+fertilizer-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: A healthy established tea seedling with new shoots and a grower inspecting its growth before feeding.
+2: A grower and adviser choosing between two simple seasonal calendar sheets beside a measured bowl of fertilizer.
+3: Gloved hand placing a small amount of fertilizer granules in a broad ring on soil well away from a young tea plant stem.
+4: A hand lightly incorporating fertilizer granules into the shallow surface soil around a tea seedling with a small fork.
+5: A grower checking moist crumbly soil beside a young tea plant during calm mild weather, watering can at rest.
+6: Two separate bowls of agricultural amendments beside two spaced calendar pages representing different application times.
+
+water-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: A hand testing soil moisture beside a tea seedling and a watering can gently watering surrounding soil.
+2: A grower removing leaves from a small drainage channel beside tea rows after rain.
+3: Hands adding dry leaf mulch around a tea plant while keeping a visibly bare circle of soil around its stem.
+4: Close view of hands gently pulling small weeds near a tea plant without using a hoe near the roots.
+5: A sloping tea field with low protective ground cover between rows and no exposed eroding hillside.
+6: A simple healthy tea plant on an ivory background, spare unused panel.
+
+bush-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: A strong established young tea plant with several healthy side branches being inspected by a grower.
+2: Clean sharp secateurs making a low cut on the main stem of a young branching tea plant while preserving its lower side branches.
+3: A low-centered young tea bush with fresh new side shoots and a grower checking a field calendar.
+4: A fuller young tea bush with secateurs trimming upper branches across a higher even level than the initial low cut.
+5: Hands gently spreading and inspecting the retained horizontal peripheral branches of a broad young tea bush.
+6: Clean secateurs resting beside a vigorous young tea bush on a mild day, with a small patch of moist soil.
+
+pests-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: A grower photographing a spotted tea leaf close up with a smartphone, no legible interface text.
+2: Hands placing a small plain marker stake beside a tea plant and writing the observation date in a notebook.
+3: A grower comparing several tea leaves from nearby bushes while recording observations in a field notebook.
+4: A grower checking a clear drainage channel and the open space between healthy tea bushes.
+5: A grower showing a symptomatic tea leaf to an agricultural adviser beside a tea field, no chemicals being applied.
+6: A simple healthy tea plant on an ivory background, spare unused panel.
+
+growth-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: A grower returning to the same tea plant identified by a plain marker stake and comparing a field notebook.
+2: Hands using a ruler beside a healthy tea seedling while observing its leaves and side branches.
+3: A grower inspecting leaf colour, surface soil moisture and possible leaf damage on a tea plant with a notebook nearby.
+4: A grower discussing two past plant-growth notebook entries with an agricultural adviser beside a tea seedling.
+5: A simple healthy tea plant on an ivory background, spare unused panel.
+6: A simple healthy tea plant on an ivory background, spare unused panel.
+
+plucking-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: Close view of a vigorous tea bush with fresh upright shoots and strong branching structure.
+2: Hands using clean secateurs to lightly tip new upper tea shoots on a broad well-regrown young bush.
+3: Hands gently picking a small tender tea shoot while preserving abundant foliage on a healthy young tea bush.
+4: A healthy broad tea bush with a relatively even upper surface and fresh shoots distributed across the canopy.
+5: A grower inspecting fresh tea shoot growth with a notebook and seasonal calendar beside a tea field.
+6: A simple healthy tea plant on an ivory background, spare unused panel.
+
+mature-flow.jpg
+Use case: scientific-educational. Asset type: instructional picture sequence for a Sri Lankan tea cultivation website. Create ONE landscape image 3:2 ratio as a precisely aligned 3-column by 2-row contact sheet, SIX equal SQUARE panels. Panels must occupy exact thirds of width and halves of height; no gaps, gutters, borders, rounded corners or inset frames. Each panel has a pale ivory background and shows one distinct action, fully contained with comfortable margins. Consistent professional realistic botanical editorial illustration, detailed Camellia sinensis leaves with serrated edges, natural greens and brown soil, hands with realistic anatomy. Top row panels 1,2,3 left to right, bottom row panels 4,5,6 left to right. No writing, no numbers, no typography, no labels, no logos, no watermark; all captions will be added in HTML. These are conceptual agricultural education images. Required panel scenes: 1: A grower and agricultural adviser inspecting old branches and fresh growth on a mature tea bush.
+2: An agricultural adviser pointing to the mature tea bush structure while holding a field notebook and measuring stick.
+3: A grower neatly gathering cut tea branches beside a freshly pruned tea bush.
+4: Fresh tea shoots regenerating on a pruned bush with moist well-drained soil and a grower inspecting the leaves.
+5: A grower consulting an adviser over a soil report and a small measured fertilizer bowl beside mature tea plants.
+6: A healthy regenerated mature tea bush with abundant new shoots being inspected before plucking resumes.
