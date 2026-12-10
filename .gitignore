@@ -205,3 +205,8 @@ backend/.env
 
 backend/.env
 config.bat
+
+# Local environment files may contain credentials.
+.env
+.env.*
+!.env.example
