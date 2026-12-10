@@ -8,6 +8,15 @@ function Arrow({ x1, y1, x2, y2 }) {
 }
 export default function FieldDiagram({ type, topic, caption }) {
   if (!type) return null
+  if (type === 'inspect') return <figure className="cultivation-diagram cultivation-inspection-image"><img src="/images/tea-cultivation/leaf-inspection-realistic.png" alt="Magnifying glass showing a brown spot and detailed veins on a tea leaf" loading="lazy" decoding="async" /><figcaption>{caption}</figcaption></figure>
+  if (type === 'plant' && topic === 'nursery') return <figure className="cultivation-diagram cultivation-seedling-image"><img src="/images/tea-cultivation/seedling-measurement-realistic.png" alt="Tea seedling with a height measurement of approximately 30 cm" loading="lazy" decoding="async" /><figcaption>{caption}</figcaption></figure>
+  if (type === 'roots') return <figure className="cultivation-diagram cultivation-seedling-image"><img src="/images/tea-cultivation/healthy-roots-realistic.png" alt="Healthy tea seedling with an intact soil root ball and branching roots shown in cutaway" loading="lazy" decoding="async" /><figcaption>{caption}</figcaption></figure>
+  if (type === 'compare') return <figure className="cultivation-diagram cultivation-seedling-image"><img src="/images/tea-cultivation/seedling-health-comparison.png" alt="Healthy upright green tea seedling beside a wilted seedling with drooping pale leaves" loading="lazy" decoding="async" /><figcaption>{caption}</figcaption></figure>
+  if (type === 'calendar' || type === 'spacing') {
+    const asset = type === 'calendar' ? 'maintenance-calendar-illustration.png' : 'tea-planting-spacing.png'
+    const description = type === 'calendar' ? 'Field maintenance calendar beside a healthy tea seedling' : 'Tea planting layout with 0.6 m between plants and 1.2 m between rows'
+    return <figure className="cultivation-diagram cultivation-seedling-image"><img src={`/images/tea-cultivation/${asset}`} alt={description} loading="lazy" decoding="async" /><figcaption>{caption}</figcaption></figure>
+  }
   let drawing
   const ground = <path d="M30 150H270" stroke="#aa9678" strokeWidth="2" />
   switch (type) {

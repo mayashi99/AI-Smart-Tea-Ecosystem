@@ -184,3 +184,11 @@
   .calendar-date-control { flex-wrap: wrap; width: 100%; }
   .calendar-date-control input { flex: 1; min-width: 0; }
 }
+
+.cultivation-diagram.cultivation-inspection-image { padding: 0; overflow: hidden; background: #faf8f0; }
+.cultivation-inspection-image img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: contain; }
+.cultivation-inspection-image figcaption { padding: 14px 20px 18px; color: #60734e; font-size: 12px; font-weight: 650; text-align: center; }
+
+.cultivation-diagram.cultivation-seedling-image { padding: 0; overflow: hidden; background: #fcf2e4; }
+.cultivation-seedling-image img { display: block; width: 100%; height: auto; }
+.cultivation-seedling-image figcaption { padding: 14px 20px 18px; color: #60734e; font-size: 12px; font-weight: 650; text-align: center; }
