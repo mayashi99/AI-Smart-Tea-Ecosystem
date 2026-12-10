@@ -86,3 +86,107 @@
   font-size: 12px;
   font-weight: 700;
 }
+
+
+/* Measurements use flexible cards so Sinhala copy remains readable on narrow screens. */
+.cultivation-measurements {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid #e2e8e4;
+}
+.cultivation-measurement-heading,
+.cultivation-detail-title,
+.cultivation-reference-heading { display: flex; align-items: flex-start; gap: 14px; }
+.cultivation-measurement-icon {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 48px; height: 48px; border-radius: 14px;
+  background: #edf6ef; color: #236549; border: 1px solid #dcecdf;
+}
+.cultivation-eyebrow {
+  margin: 0; color: #537a65; font-size: 10px; font-weight: 750;
+  letter-spacing: .12em; text-transform: uppercase; line-height: 1.6;
+}
+.cultivation-measurement-heading h3 { margin: 5px 0 0; color: #173f2d; font-size: 19px; font-weight: 750; line-height: 1.8; }
+.cultivation-measurement-subtitle { margin-top: 5px; font-size: 12px; line-height: 2; color: #718078; }
+.cultivation-metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; }
+.cultivation-metric-card { min-width: 0; padding: 20px; border: 1px solid #dfe9e2; border-radius: 14px; background: linear-gradient(145deg, #f5faf6, #fff 75%); }
+.cultivation-metric-card dt { display: flex; align-items: baseline; gap: 10px; color: #52665a; font-size: 12px; font-weight: 650; line-height: 2; }
+.cultivation-metric-number { font-size: 10px; font-variant-numeric: tabular-nums; color: #91a69a; letter-spacing: .04em; }
+.cultivation-metric-value { margin: 12px 0 0; color: #1b5137; font-size: 24px; font-weight: 750; line-height: 1.7; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cultivation-metric-value-long { font-size: 17px; line-height: 1.9; }
+.cultivation-metric-method { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #e9efea; color: #6b776f; font-size: 12px; line-height: 2.1; }
+.cultivation-field-note { margin-top: 20px; padding: 15px 18px; border-left: 3px solid #c8a45d; border-radius: 0 10px 10px 0; background: #fbf8f0; }
+.cultivation-note-label { color: #80652d; font-size: 11px; font-weight: 750; }
+.cultivation-field-note p { margin-top: 5px; color: #786d55; font-size: 12px; line-height: 2.1; }
+.cultivation-practical-details { display: grid; gap: 16px; margin-top: 24px; }
+.cultivation-detail-panel { padding: 22px; border: 1px solid #e4e9e6; border-radius: 14px; background: #fff; }
+.cultivation-detail-icon { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; background: #f0f5f1; color: #49755a; }
+.cultivation-detail-title h4 { margin: 4px 0 0; color: #294635; font-size: 14px; font-weight: 750; line-height: 1.9; }
+.cultivation-detail-copy { margin-top: 14px; font-size: 13px; line-height: 2.3; color: #65726a; }
+.cultivation-detail-example { background: #f7f8fc; border-color: #e2e6f0; }
+.cultivation-detail-example .cultivation-detail-icon { color: #596d9c; background: #eaf0fa; }
+.cultivation-detail-example .cultivation-eyebrow { color: #687a9b; }
+.cultivation-reference-footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid #e8ede9; }
+.cultivation-reference-heading { gap: 10px; color: #829088; }
+.cultivation-reference-heading svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 3px; }
+.cultivation-reference-heading h4 { color: #5d7164; font-size: 11px; font-weight: 700; line-height: 2; }
+.cultivation-reference-heading p { margin-top: 2px; color: #8a958e; font-size: 10px; line-height: 2; }
+.cultivation-reference-footer ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
+.cultivation-reference-footer li { min-width: 0; max-width: 100%; }
+.cultivation-reference-footer a { display: flex; align-items: center; gap: 12px; padding: 8px 11px; border: 1px solid #e3eae5; border-radius: 8px; color: #567362; font-size: 10px; line-height: 1.8; transition: background 150ms ease, border-color 150ms ease; }
+.cultivation-reference-footer a:hover { background: #f0f7f2; border-color: #a3c4ae; }
+.cultivation-reference-footer a:focus-visible { outline: 2px solid #059669; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .cultivation-metric-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cultivation-measurement-heading { gap: 10px; }
+  .cultivation-measurement-icon { width: 38px; height: 38px; border-radius: 11px; }
+  .cultivation-measurement-heading h3 { font-size: 16px; }
+  .cultivation-metric-card, .cultivation-detail-panel { padding: 17px; }
+  .cultivation-metric-value { font-size: 22px; }
+  .cultivation-metric-value-long { font-size: 16px; }
+}
+
+/* The illustrated sequence belongs only to the cultivation guide. */
+.cultivation-picture-guide { margin-top: 28px; padding-top: 26px; border-top: 1px solid #e1e9e3; }
+.cultivation-picture-heading { display: flex; gap: 14px; align-items: flex-start; }
+.cultivation-picture-heading h3 { margin-top: 5px; color: #224c35; font-size: 20px; font-weight: 750; line-height: 1.9; }
+.cultivation-picture-heading > div > p:last-child { margin-top: 6px; font-size: 12px; color: #728075; line-height: 2; }
+.cultivation-picture-sequence { list-style: none; padding: 0; margin: 24px 0 0; }
+.cultivation-picture-step figure { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); overflow: hidden; border: 1px solid #dce6de; border-radius: 18px; background: #fff; }
+.cultivation-annotated-photo { position: relative; min-width: 0; align-self: start; background: #f8f4e9; }
+.cultivation-photo-number { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 58px; height: 66px; background: #164b35; color: white; border: 1px solid #ffffffa6; border-radius: 12px; font-size: 26px; font-weight: 750; line-height: 1.2; box-shadow: 0 3px 12px #183d2826; }
+.cultivation-photo-number > span { font-size: 9px; font-weight: 500; line-height: 2; }
+.cultivation-photo-label { position: absolute; bottom: 0; left: 0; right: 0; display: flex; gap: 9px; align-items: center; padding: 13px 16px; color: #fff; background: #24563b; font-size: 14px; line-height: 1.9; }
+.cultivation-photo-label > span { color: #d8d59b; font-size: 25px; }
+.cultivation-picture-caption { min-width: 0; padding: 22px; }
+.cultivation-picture-caption h4 { margin-top: 6px; font-size: 17px; font-weight: 750; color: #204d34; line-height: 1.9; }
+.cultivation-simple-instruction { margin-top: 10px; font-size: 13px; color: #627267; line-height: 2.2; }
+.cultivation-diagram { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 16px; padding: 8px 12px; border: 1px solid #e5eadc; border-radius: 12px; background: #fbfaf4; }
+.cultivation-diagram svg { width: 100%; max-width: 300px; height: auto; flex-shrink: 0; overflow: visible; }
+.cultivation-diagram > p { color: #5b654c; font-size: 12px; font-weight: 650; line-height: 2; }
+.cultivation-picture-measures { display: grid; gap: 12px; margin-top: 18px; }
+.cultivation-picture-measures > div { padding-left: 13px; border-left: 3px solid #c9d9b8; }
+.cultivation-picture-measures dt { color: #7a877c; font-size: 10px; line-height: 1.9; }
+.cultivation-picture-value { margin-top: 3px; color: #265c3c; font-size: 15px; font-weight: 750; line-height: 1.9; overflow-wrap: anywhere; }
+.cultivation-picture-method { margin-top: 3px; color: #7a827a; font-size: 11px; line-height: 2; }
+.cultivation-action-detail { margin-top: 16px; border-top: 1px solid #edf0eb; padding-top: 12px; }
+.cultivation-action-detail summary { cursor: pointer; font-size: 11px; color: #547961; line-height: 2; }
+.cultivation-action-detail p { margin-top: 8px; font-size: 12px; line-height: 2.1; color: #6c796e; }
+.cultivation-sequence-connector { display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; color: #819786; font-size: 10px; }
+.cultivation-sequence-connector span { display: grid; place-items: center; width: 28px; height: 32px; border: 1px solid #dce8df; border-radius: 14px; background: #f5f9f5; font-size: 19px; color: #4e7858; }
+.cultivation-picture-footnote { margin-top: 16px; color: #8a948c; font-size: 10px; line-height: 2; }
+.cultivation-reference-details { margin-top: 24px; padding: 15px 18px; border: 1px solid #e1e9e2; border-radius: 12px; }
+.cultivation-reference-details > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; color: #577060; font-size: 12px; font-weight: 650; line-height: 2; }
+.cultivation-reference-details > summary > span:last-child { margin-left: auto; }
+.cultivation-reference-details[open] > summary > span:last-child { transform: rotate(45deg); }
+.cultivation-reference-details summary:focus-visible, .cultivation-action-detail summary:focus-visible { outline: 2px solid #059669; outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 700px) {
+  .cultivation-picture-step figure { grid-template-columns: minmax(0, 1fr); }
+  .cultivation-picture-caption { padding: 18px; }
+  .cultivation-picture-heading h3 { font-size: 17px; }
+  .cultivation-diagram svg { max-width: 280px; }
+  .cultivation-photo-label { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cultivation-reference-footer a { transition: none; }
+}
