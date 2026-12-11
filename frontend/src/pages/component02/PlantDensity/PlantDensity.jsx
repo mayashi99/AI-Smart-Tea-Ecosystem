@@ -1,14 +1,7 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 const AREA_CONVERSIONS = {
-  Acre: 4046.86,
+  Acre: 4046.856,
   Hectare: 10000,
-}
-
-const TERRAIN_FACTORS = {
-  Flat: 1,
-  'Gentle Slope': 0.92,
-  'Steep Slope': 0.8,
-  'Rocky/Uneven': 0.75,
 }
 
 const TERRAIN_PREVIEWS = {
@@ -25,7 +18,7 @@ const TERRAIN_PREVIEWS = {
     dots: [[36, 88], [79, 78], [119, 65], [161, 51], [202, 39], [27, 100], [70, 91], [110, 78], [152, 64], [194, 51], [49, 109], [92, 98], [133, 85], [174, 71], [217, 58]],
   },
   'Steep Slope': {
-    title: 'Steep terraced slope',
+    title: 'Steep contour slope',
     ground: 'M0 119 L0 104 L38 96 L38 84 L78 76 L78 64 L119 55 L119 43 L160 35 L160 23 L202 14 L202 5 L240 0 L240 120 Z',
     rows: ['M1 104 L39 96 L39 90', 'M39 84 L79 76 L79 70', 'M79 64 L120 55 L120 49', 'M120 43 L161 35 L161 29', 'M161 23 L203 14 L203 8'],
     dots: [[19, 100], [54, 80], [95, 60], [137, 39], [179, 19], [31, 103], [66, 83], [107, 63], [149, 43], [191, 23]],
@@ -37,12 +30,6 @@ const TERRAIN_PREVIEWS = {
     dots: [[22, 96], [59, 81], [101, 77], [144, 68], [188, 63], [220, 55]],
     rocks: [[77, 98, 8], [119, 92, 6], [170, 91, 9], [37, 108, 6], [211, 85, 7]],
   },
-}
-
-const ZONE_FACTORS = {
-  'Low Country': 1,
-  'Mid Country': 0.95,
-  'Up Country': 0.87,
 }
 
 // Cultivar lists supplied for the plantation-zone recommendations.
@@ -62,30 +49,48 @@ const ZONE_CULTIVARS = {
 }
 
 const ROW_SPACING_METERS = 1.2
-const PLANT_SPACING_METERS = 0.75
+const PLANT_SPACING_METERS = 0.6
 
 function TerrainPreview({ terrainType }) {
   const preview = TERRAIN_PREVIEWS[terrainType]
+  const id = useId().replace(/:/g, '')
 
   if (!preview) return null
 
   return (
-    <aside className="overflow-hidden rounded-2xl border border-lime-900/10 bg-gradient-to-br from-lime-50 to-emerald-50 p-4 sm:col-span-2" aria-live="polite">
-      <div className="mb-3 flex items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-green-800">Land structure preview</p>
-          <h2 className="mt-1 text-lg font-black text-lime-950">{preview.title}</h2>
-        </div>
-        <span className="rounded-full bg-green-900 px-3 py-1 text-xs font-bold text-white">{terrainType}</span>
-      </div>
-      <div>
-        <svg viewBox="0 0 240 120" className="w-full rounded-xl bg-sky-100 shadow-inner" role="img" aria-label={`${terrainType} land structure with tea planting rows`}>
-          <path d="M0 0 H240 V72 C186 55 132 77 72 60 C41 51 19 58 0 66 Z" fill="#dff3f8" />
-          <path d={preview.ground} fill="#8eb85b" />
-          {preview.rows.map((row) => <path key={row} d={row} fill="none" stroke="#456c34" strokeWidth="2" strokeLinecap="round" />)}
-          {preview.dots.map(([x, y], index) => <g key={`${x}-${y}-${index}`}><circle cx={x} cy={y} r="4.5" fill="#1f6a43" /><circle cx={x - 1.2} cy={y - 1.5} r="1.7" fill="#9bd76d" /></g>)}
-          {preview.rocks?.map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#7b7466" />)}
+    <aside className="overflow-hidden rounded-[28px] border border-emerald-900/15 bg-[#f7f9f2] shadow-[0_20px_50px_-20px_rgba(6,78,59,0.35)] sm:col-span-2" aria-live="polite">
+      <div className="p-3 sm:p-5">
+        <div className="relative overflow-hidden rounded-[20px] border border-emerald-950/10 bg-[#daeae0] shadow-inner">
+          <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full border border-white/70 bg-white/80 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-emerald-900 backdrop-blur sm:left-4 sm:top-4"><span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />Terrain overview</div>
+        <svg viewBox="0 0 240 120" className="block aspect-[2/1] max-h-[360px] w-full" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`${terrainType} landscape showing tea bushes and planting rows; illustrative, not to scale`}>
+          <defs>
+            <linearGradient id={`${id}-sky`} x2="0" y2="1"><stop stopColor="#b9dbd6" /><stop offset="1" stopColor="#f6f8de" /></linearGradient>
+            <linearGradient id={`${id}-land`} x1="0" y1="0" x2="0.5" y2="1"><stop stopColor="#b3cb7d" /><stop offset="0.5" stopColor="#83ab61" /><stop offset="1" stopColor="#44794e" /></linearGradient>
+            <radialGradient id={`${id}-bush`} cx="0.3" cy="0.2" r="0.9"><stop stopColor="#72ad63" /><stop offset="0.55" stopColor="#2f794b" /><stop offset="1" stopColor="#15543d" /></radialGradient>
+            <pattern id={`${id}-texture`} width="7" height="7" patternUnits="userSpaceOnUse"><path d="m1 3 1-1m3 4 1-1" stroke="#e6efba" strokeWidth="0.35" opacity="0.35" /></pattern>
+          </defs>
+          <path d="M0 0H240V120H0Z" fill={`url(#${id}-sky)`} />
+          <circle cx="40" cy="23" r="14" fill="#fff8d5" opacity="0.35" /><circle cx="40" cy="23" r="9" fill="#fffbe5" />
+          <path d="M0 66Q30 28 65 50T127 40T190 34T240 26V120H0Z" fill="#98b9a3" opacity="0.3" />
+          <path d="M0 76Q34 48 78 64T149 53T240 48V120H0Z" fill="#729d83" opacity="0.25" />
+          <g fill="#fff" opacity="0.55"><path d="M67 24q3-5 7-2q4-7 9-1q7-1 8 3Z" /><path d="M144 15q4-5 8-2q4-6 9 0q5-1 7 2Z" /></g>
+          <path d={preview.ground} fill={`url(#${id}-land)`} />
+          <path d={preview.ground} fill={`url(#${id}-texture)`} />
+          {preview.rows.map((row) => <g key={row}><path d={row} fill="none" stroke="#e3e7a5" strokeWidth="5" opacity="0.35" /><path d={row} fill="none" stroke="#3b7447" strokeWidth="1.2" strokeLinecap="round" /></g>)}
+          {preview.dots.map(([x, y], index) => (
+            <g key={`${x}-${y}-${index}`}>
+              <ellipse cx={x + 1} cy={y + 2.5} rx="5" ry="1.7" fill="#164d33" opacity="0.22" />
+              <path d={`M${x} ${y + 3}v-5`} stroke="#6a653e" strokeWidth="1" />
+              <path d={`M${x - 4.6} ${y} C${x - 6} ${y - 4} ${x - 2} ${y - 6} ${x} ${y - 4} C${x + 4} ${y - 7} ${x + 7} ${y - 2} ${x + 4} ${y + 1} Q${x} ${y + 4} ${x - 4.6} ${y}`} fill={`url(#${id}-bush)`} />
+              <path d={`M${x - 1} ${y - 2}q-3-4-4-1q1 3 4 1m1-1q1-4 3-3q1 3-3 3`} fill="#a8ce78" opacity="0.8" />
+            </g>
+          ))}
+          {preview.rocks?.map(([x, y, r]) => <g key={`${x}-${y}`}><ellipse cx={x} cy={y + 2} rx={r} ry={r / 3} fill="#284e38" opacity="0.2" /><path d={`M${x - r} ${y}l${r / 2} ${-r}l${r} ${r / 4}l${r / 2} ${r}Z`} fill="#8c9485" stroke="#6f7d70" strokeWidth="0.5" /><path d={`M${x - r / 2} ${y - r}l${r / 3} ${r}l${r} ${r / 4}`} fill="none" stroke="#b7bca7" strokeWidth="0.7" /></g>)}
         </svg>
+          <div className="pointer-events-none absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/75 text-emerald-900 shadow-sm backdrop-blur" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none"><path d="m12 4 4 14-4-3-4 3 4-14Z" fill="currentColor" /><path d="M12 4v11" stroke="#c7d8bd" strokeWidth="1" /></svg>
+          </div>
+        </div>
       </div>
     </aside>
   )
@@ -158,18 +163,22 @@ function PlantDensity() {
       const landAreaSqm = Number(landArea) * AREA_CONVERSIONS[areaUnit]
       const spacingArea = ROW_SPACING_METERS * PLANT_SPACING_METERS
       const basePlantCount = landAreaSqm / spacingArea
-      const terrainFactor = TERRAIN_FACTORS[terrainType]
-      const zoneFactor = ZONE_FACTORS[plantationZone]
-      const optimizedBushCount = Math.round(
-        basePlantCount * terrainFactor * zoneFactor,
-      )
-
+      const recommendedCount = landAreaSqm / spacingArea
+      if (![landAreaSqm, basePlantCount, recommendedCount].every(Number.isFinite)) {
+        setError('The entered area is too large to calculate. Enter a smaller area.')
+        setResult(null)
+        setIsLoading(false)
+        return
+      }
       setResult({
         plantationZone,
+        terrainType,
+        landAreaSqm,
         basePlantCount: Math.round(basePlantCount),
-        terrainFactor,
-        zoneFactor,
-        optimizedBushCount,
+        optimizedBushCount: Math.round(recommendedCount),
+        plantingMethod: terrainType === 'Flat' ? 'Straight rows'
+          : terrainType === 'Rocky/Uneven' ? 'Site-dependent, based on soil depth and rock distribution'
+          : 'Contour planting',
       })
       setIsLoading(false)
     }, 350)
@@ -187,11 +196,12 @@ function PlantDensity() {
         <form
           className="grid gap-5 rounded-[28px] border border-white/90 bg-white/90 p-5 shadow-[0_22px_60px_rgba(21,71,40,0.12)] backdrop-blur sm:grid-cols-2 sm:p-8"
           onSubmit={handleSubmit}
+          onChange={() => { setResult(null); setError('') }}
         >
           <div className="mb-1 flex items-center justify-between gap-4 sm:col-span-2">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-700">Site information</p>
-              <p className="mt-1 text-sm text-slate-500">All fields are required for an accurate estimate.</p>
+              <p className="mt-1 text-sm text-slate-500">Enter your land area and select the plantation zone and terrain type.</p>
             </div>
           </div>
           <div className="grid gap-2.5 sm:col-span-2">
@@ -201,7 +211,7 @@ function PlantDensity() {
                 id="land-area"
                 min="0"
                 placeholder="0"
-                step="0.01"
+                step="any"
                 type="number"
                 value={landArea}
                 onChange={(event) => setLandArea(event.target.value)}
@@ -304,22 +314,15 @@ function PlantDensity() {
                 {formatNumber(result.basePlantCount)}
               </strong>
             </div>
-            <div className="rounded-2xl bg-lime-100 p-4">
-              <p className="mb-2 text-xs font-extrabold uppercase text-lime-950/60">
-                Terrain Factor
-              </p>
-              <strong className="text-2xl font-black text-green-950">
-                {result.terrainFactor.toFixed(2)}
-              </strong>
-            </div>
-            <div className="rounded-2xl bg-lime-100 p-4">
-              <p className="mb-2 text-xs font-extrabold uppercase text-lime-950/60">
-                Zone Factor
-              </p>
-              <strong className="text-2xl font-black text-green-950">
-                {result.zoneFactor.toFixed(2)}
-              </strong>
-            </div>
+            {[
+              ['Row Spacing', '1.2 m'],
+              ['Plant Spacing', '0.6 m'],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-2xl bg-lime-100 p-4">
+                <p className="mb-2 text-xs font-extrabold uppercase text-lime-950/60">{label}</p>
+                <strong className="text-xl font-black text-green-950">{value}</strong>
+              </div>
+            ))}
             <div className="rounded-2xl bg-gradient-to-r from-green-900 to-lime-700 p-5 text-stone-50 sm:col-span-3">
               <p className="mb-2 text-xs font-extrabold uppercase text-stone-50/75">
                 Recommended Bush Count
@@ -328,12 +331,6 @@ function PlantDensity() {
                 {formatNumber(result.optimizedBushCount)}
               </strong>
             </div>
-            <p className="leading-7 text-lime-950/70 sm:col-span-3">
-              For a {terrainType.toLowerCase()} site in the{' '}
-              {plantationZone.toLowerCase()}, plan for approximately{' '}
-              {formatNumber(result.optimizedBushCount)} tea bushes while keeping
-              the entered row and plant spacing.
-            </p>
           </section>
         )}
       </section>
