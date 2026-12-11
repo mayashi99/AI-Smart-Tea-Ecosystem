@@ -17,6 +17,9 @@ export default function FieldDiagram({ type, topic, caption }) {
     const description = type === 'calendar' ? 'Field maintenance calendar beside a healthy tea seedling' : 'Tea planting layout with 0.6 m between plants and 1.2 m between rows'
     return <figure className="cultivation-diagram cultivation-seedling-image"><img src={`/images/tea-cultivation/${asset}`} alt={description} loading="lazy" decoding="async" /><figcaption>{caption}</figcaption></figure>
   }
+  if (type === 'count') return <figure className="cultivation-diagram cultivation-seedling-image"><img src="/images/tea-cultivation/tea-leaf-count.png" alt="Four realistic tea leaves numbered one through four for counting growth" loading="lazy" decoding="async" /><figcaption>{caption}</figcaption></figure>
+  const realisticDiagram = type === 'level' ? ['planting-level-realistic.png', 'Tea seedling planted with the top of its root ball flush with ground level'] : type === 'plant' ? ['growth-measurement-realistic.png', 'Measuring tea seedling height from soil level and counting leaves and side shoots'] : type === 'cut' ? ['centering-cut-realistic.png', `Tea plant cut guide measured from ground level: ${caption}`] : null
+  if (realisticDiagram) return <figure className="cultivation-diagram cultivation-seedling-image"><img src={`/images/tea-cultivation/${realisticDiagram[0]}`} alt={realisticDiagram[1]} loading="lazy" decoding="async" /><figcaption>{caption}</figcaption></figure>
   let drawing
   const ground = <path d="M30 150H270" stroke="#aa9678" strokeWidth="2" />
   switch (type) {

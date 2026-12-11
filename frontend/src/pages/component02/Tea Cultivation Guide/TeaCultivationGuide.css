@@ -102,8 +102,8 @@
 .cultivation-card-kicker { display: flex; align-items: center; gap: 7px; color: #6f825e; font-size: 10px; font-weight: 650; line-height: 1.9; }
 .cultivation-card-kicker svg { width: 15px; height: 15px; }
 .cultivation-simple-instruction { margin-top: 8px; color: #63735f; font-size: 13px; line-height: 2.15; }
-.cultivation-diagram { margin-top: 16px; padding: 10px 15px 12px; border: 1px solid #e2e5d4; border-radius: 12px; background: #faf9f3; text-align: center; }
-.cultivation-diagram svg { width: 100%; max-width: 270px; height: auto; margin: auto; }
+.cultivation-diagram { width: 100%; max-width: 240px; margin: 16px auto 0; padding: 10px 15px 12px; border: 1px solid #e2e5d4; border-radius: 12px; background: #faf9f3; text-align: center; }
+.cultivation-diagram svg { width: 100%; max-width: 170px; height: auto; margin: auto; }
 .cultivation-diagram > p { color: #65734f; font-size: 11px; font-weight: 650; line-height: 1.9; }
 .cultivation-action-detail { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e8eddf; }
 .cultivation-action-detail summary { cursor: pointer; color: #608052; font-size: 11px; line-height: 1.9; }
@@ -132,7 +132,7 @@
   .cultivation-picture-measures { grid-template-columns: minmax(0, 1fr); }
   .cultivation-step-index a > span:last-child { display: none; }
   .cultivation-step-index a { padding: 8px 13px; }
-  .cultivation-diagram svg { max-width: 250px; }
+  .cultivation-diagram svg { max-width: 170px; }
   .cultivation-card-end { padding: 10px 16px; }
 }
 
@@ -186,9 +186,9 @@
 }
 
 .cultivation-diagram.cultivation-inspection-image { padding: 0; overflow: hidden; background: #faf8f0; }
-.cultivation-inspection-image img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: contain; }
-.cultivation-inspection-image figcaption { padding: 14px 20px 18px; color: #60734e; font-size: 12px; font-weight: 650; text-align: center; }
+.cultivation-inspection-image img { display: block; width: 100%; height: auto; max-height: 160px; object-fit: contain; }
+.cultivation-inspection-image figcaption { padding: 10px 12px 12px; color: #60734e; font-size: 12px; font-weight: 650; text-align: center; }
 
 .cultivation-diagram.cultivation-seedling-image { padding: 0; overflow: hidden; background: #fcf2e4; }
 .cultivation-seedling-image img { display: block; width: 100%; height: auto; }
-.cultivation-seedling-image figcaption { padding: 14px 20px 18px; color: #60734e; font-size: 12px; font-weight: 650; text-align: center; }
+.cultivation-seedling-image figcaption { padding: 10px 12px 12px; color: #60734e; font-size: 12px; font-weight: 650; text-align: center; }
