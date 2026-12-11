@@ -361,7 +361,30 @@ export default function IntelligentHarvestPlanning() {
                   {readinessSummary.failedCount > 0 && <p className="m-[0] text-[#9a3d2c] text-[12px] leading-[1.7] [overflow-wrap:anywhere] [&]:mt-[12px]">{readinessSummary.failedCount} {readinessSummary.failedCount === 1 ? "photo could" : "photos could"} not be analysed. {successfulPhotos ? "This average includes only successful photos. " : ""}Please retry to include all photos.</p>}
                 </>}
               </article>}
-              {canPredictYield && yieldResult ? <article className="min-w-[0] rounded-[16px] p-[28px] [border:1px_solid_#e0e8e3] bg-[white] [&_h3]:text-[32px] [&_h3]:font-[750] [&_h3]:tracking-[-.9px] [&_h3]:leading-[1.2] [&_h3]:m-[24px_0_12px] [&_h3]:[overflow-wrap:anywhere] [&_.hp-readiness-title]:text-[20px] [&_.hp-readiness-title]:tracking-[-.4px] [&_.hp-readiness-title]:mb-[15px] max-[560.01px]:p-[23px] [&]:bg-[#154c3b] [&]:[border-color:#154c3b] [&]:text-[white] [&&_.hp-result-tag]:text-[#b5d6b1] [&&_h3]:text-[46px] [&&_h3]:text-[#d3ecb9] [&&_h3]:tabular-nums [&&_h3_>_span]:text-[16px] [&&_h3_>_span]:font-[500] [&&_h3_>_span]:tracking-[0] [&&_h3_>_span]:ml-[10px] [&&_h3_>_span]:text-[#d0dfc7] [&&_.hp-result-description]:text-[#bdd1c5] max-[560.01px]:[&&_h3]:text-[40px]"><div className="flex flex-wrap items-center justify-between gap-[12px] [&_>_span:first-child]:flex [&_>_span:first-child]:gap-[8px] [&_>_span:first-child]:items-center [&_>_span:first-child]:text-[12px] [&_>_span:first-child]:font-[650] [&_svg]:w-[18px] [&_svg]:h-[18px]"><span><PlanningIcon type="chart" /> Expected yield</span><span className="hp-result-tag text-[9px] tracking-[1px] font-[650] text-[#65816d]">YIELD ESTIMATE</span></div><h3>{Number(yieldResult.predicted_kg_per_Acre).toLocaleString(undefined, { maximumFractionDigits: 2 })}<span>kg / acre</span></h3><p className="inline-block m-[0_0_16px] p-[7px_10px] [border:1px_solid_#d0edb530] rounded-[7px] bg-[#ffffff08] text-[#d3e3d7] text-[11px] leading-[1.5] [&_strong]:text-[#d0edb5] [&_strong]:font-[650]">Planning margin: <strong>±7 kg / acre</strong></p><p className="hp-result-description m-[0_0_22px] text-[11px] leading-[1.7]">One field estimate for your selected harvest period</p><div className="flex flex-wrap items-center gap-[10px_20px] [border-top:1px_solid_#ffffff25] pt-[17px] text-[11px] text-[#d3e3d7] [&_>_span:first-child]:flex [&_>_span:first-child]:items-center [&_>_span:first-child]:gap-[5px] [&_svg]:w-[15px] [&_svg]:h-[15px]"><span><PlanningIcon type="location" />{yieldResult.location}</span><span>{MONTHS[Number(yieldResult.month) - 1]} {yieldResult.year} · Week {yieldResult.week}</span></div></article> : loading && !photosStillProcessing && canPredictYield && <div className="min-w-[0] rounded-[16px] p-[28px] [border:1px_solid_#e0e8e3] bg-[white] [&_h3]:text-[32px] [&_h3]:font-[750] [&_h3]:tracking-[-.9px] [&_h3]:leading-[1.2] [&_h3]:m-[24px_0_12px] [&_h3]:[overflow-wrap:anywhere] [&_.hp-readiness-title]:text-[20px] [&_.hp-readiness-title]:tracking-[-.4px] [&_.hp-readiness-title]:mb-[15px] max-[560.01px]:p-[23px] flex items-center justify-center gap-[12px] text-[13px] text-[#52725d]"><span className="hp-spinner inline-block w-[18px] h-[18px] [border:2px_solid_currentColor] [border-right-color:transparent] rounded-[50%] animate-spin [animation-duration:0.8s]" /><p>{progressLabel}</p></div>}
+              {canPredictYield && yieldResult ? (
+                <article className="flex min-w-0 flex-col rounded-[16px] border border-[#205f48] bg-[#18543f] p-[28px] text-[#f1f8ef] max-[560.01px]:p-[23px]">
+                  <div className="flex items-center gap-2 text-[12px] font-[650] [&_svg]:h-[18px] [&_svg]:w-[18px]">
+                    <PlanningIcon type="chart" /><span>Expected yield</span>
+                  </div>
+                  <div className="mb-5 mt-6">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <strong className="tabular-nums" style={{ fontSize: 'clamp(2.75rem, 5vw, 4rem)', fontWeight: 750, lineHeight: 1.1, letterSpacing: '-0.04em', color: '#e0f4b6', overflowWrap: 'anywhere' }}>
+                        {Number(yieldResult.predicted_kg_per_Acre).toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                      </strong>
+                      <span className="whitespace-nowrap text-[17px] font-medium text-[#d0e3d5]">kg / acre</span>
+                    </div>
+                    <p className="mb-0 mt-2 text-[11px] leading-[1.7] text-[#c4d9cb]">One field estimate for your selected harvest period</p>
+                  </div>
+                  <div className="mb-6 flex w-fit flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[#ffffff26] bg-white/10 px-3 py-2 text-[11px]">
+                    <span className="text-[#c4d9cb]">Planning margin</span>
+                    <strong className="font-[650] text-[#e0f4b6]">±7 kg / acre</strong>
+                  </div>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-[10px_16px] border-t border-[#ffffff26] pt-4 text-[11px] text-[#d0e3d5]">
+                    <span className="inline-flex items-center gap-1.5 [&_svg]:h-[15px] [&_svg]:w-[15px]"><PlanningIcon type="location" />{yieldResult.location}</span>
+                    <span>{MONTHS[Number(yieldResult.month) - 1]} {yieldResult.year} · Week {yieldResult.week}</span>
+                  </div>
+                </article>
+              ) : loading && !photosStillProcessing && canPredictYield && <div className="min-w-[0] rounded-[16px] p-[28px] [border:1px_solid_#e0e8e3] bg-[white] [&_h3]:text-[32px] [&_h3]:font-[750] [&_h3]:tracking-[-.9px] [&_h3]:leading-[1.2] [&_h3]:m-[24px_0_12px] [&_h3]:[overflow-wrap:anywhere] [&_.hp-readiness-title]:text-[20px] [&_.hp-readiness-title]:tracking-[-.4px] [&_.hp-readiness-title]:mb-[15px] max-[560.01px]:p-[23px] flex items-center justify-center gap-[12px] text-[13px] text-[#52725d]"><span className="hp-spinner inline-block w-[18px] h-[18px] [border:2px_solid_currentColor] [border-right-color:transparent] rounded-[50%] animate-spin [animation-duration:0.8s]" /><p>{progressLabel}</p></div>}
             </div>}
           </div>
         </section>
