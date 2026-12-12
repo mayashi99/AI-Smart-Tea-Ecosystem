@@ -19,6 +19,7 @@ from app.core.rbac import (
 from app.services.component04.digital_passport import add_passport_event, list_passports, verify_ledger
 from app.services.component04.export_advisor import make_recommendations
 from app.services.component04.export_readiness import calculate_export_readiness
+from app.services.component04.geopolitical_risk import get_geopolitical_risk_snapshot
 from app.services.component04.zone_intelligence import calculate_zone_quality, get_zone_intelligence_data
 
 
@@ -411,6 +412,14 @@ def get_zone_intelligence(user: dict = Depends(require_permission("market:view")
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except (ValueError, KeyError, OSError) as exc:
         raise HTTPException(status_code=500, detail=f"Could not prepare zone intelligence data: {exc}") from exc
+
+
+@router.get("/geopolitical-risk")
+def get_geopolitical_risk(
+    refresh: bool = Query(default=False),
+    user: dict = Depends(require_permission("market:view")),
+):
+    return get_geopolitical_risk_snapshot(force_refresh=refresh)
 
 
 @router.post("/zone-intelligence/score")

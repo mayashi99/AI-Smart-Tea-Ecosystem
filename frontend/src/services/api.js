@@ -7,6 +7,7 @@ export const endpoints = {
   exportDemand: `${API_BASE}/export-demand`,
   combinedAuctionPrice: `${API_BASE}/combined-auction-price`,
   usdForecast: `${API_BASE}/usd-forecast`,
+  geopoliticalRisk: `${API_BASE}/geopolitical-risk`,
   exportAdvisor: `${API_BASE}/export-advisor`,
   exportReadiness: `${API_BASE}/export-readiness`,
   passports: `${API_BASE}/digital-passports`,

@@ -1,5 +1,6 @@
 """Database-backed roles, sessions, audit records, and passport ownership."""
 import hashlib
+import ipaddress
 import os
 import secrets
 import sqlite3
@@ -354,6 +355,17 @@ def create_session(user_id: int) -> tuple[str, str]:
 
 
 def user_from_request(request: Request) -> dict:
+    if _development_auth_bypass(request):
+        return {
+            "id": None,
+            "email": "development@localhost",
+            "display_name": "Development User",
+            "role": "export_manager",
+            "active": 1,
+            "is_super_admin": 0,
+            "approval_status": "approved",
+        }
+
     token = request.cookies.get(SESSION_COOKIE)
     if not token:
         raise HTTPException(status_code=401, detail="Sign in is required")
@@ -389,6 +401,18 @@ def user_from_request(request: Request) -> dict:
             ):
                 raise HTTPException(status_code=403, detail="CSRF token is missing or invalid")
         return dict(row)
+
+
+def _development_auth_bypass(request: Request) -> bool:
+    auth_disabled = os.getenv("AUTH_ENABLED", "true").strip().lower() in {"0", "false", "no"}
+    if not auth_disabled or os.getenv("APP_ENV", "").strip().lower() != "development":
+        return False
+    if request.client is None:
+        return False
+    try:
+        return ipaddress.ip_address(request.client.host).is_loopback
+    except ValueError:
+        return False
 
 
 def require_permission(permission: str):

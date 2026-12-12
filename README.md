@@ -34,10 +34,13 @@ The project uses separate Git branches to organize component development and int
 
 ### Component 04 – AI-Powered Tea Export Intelligence Platform
 
-The Component 04 dashboard includes three pages designed to support tea export intelligence and decision-making.
+The Component 04 dashboard includes pages for tea export intelligence and decision-making, including a live geopolitical and international trade risk monitor.
 
 The component focuses on using tea auction and export-related information to support market analysis, price forecasting, and export recommendations.
 
+The Global Trade Risk page reads annual Sri Lankan tea export values (HS 0902) from the public UN Comtrade preview API and samples recent headlines from GDELT DOC 2.0. It also aggregates the shared `Exports Volume 2016-2025 10 yrs.xlsx` workbook by country and year to provide historical destination context. Set `COMPONENT04_EXPORT_HISTORY_FILE_ID` in `backend/.env` to use a different Drive workbook; it must contain the `Year`, `Month`, `Country`, `Quantity (kg)`, and `Value US$` columns and be shared as **Anyone with the link — Viewer**. Its country signal index is a transparent headline-keyword heuristic, not a trained model or probability. Export values show historical destination exposure; the page does not predict export losses. Public-source failures are shown in the page, and the dashboard caches a snapshot for 15 minutes.
+
+To download the shared dataset manually, open the provided Google Drive folder, go to `component04/datasets/raw`, select a workbook, and choose **Download**. A link-accessible file can be viewed by anyone who has its link; do not put private data in that folder.
 
 The Digital Passport page records batch events (collection, processing, quality checks, packing,
 export, and receipt) in `backend/data/component04/passport_ledger.jsonl`. Every event includes the
@@ -58,6 +61,16 @@ authenticator secret saved (encrypted) in the configured database. Later Super A
 require a fresh code.
 The password is stored as a scrypt hash, not plaintext.
 
+#### Temporarily disable authentication for local development
+
+The local Vite development server starts in guest mode by default. To turn sign-in back on locally,
+set `VITE_AUTH_ENABLED=true` in the frontend environment and `AUTH_ENABLED=true` in `backend/.env`,
+then restart both servers. Production frontend builds always require authentication.
+
+The backend's local guest mode is also restricted to `APP_ENV=development` and loopback clients
+(`localhost`/`127.0.0.1`/`::1`). The provided `backend/run.py` launcher binds to `127.0.0.1` by
+default in development. Do not disable authentication on a deployed or network-accessible server.
+
 Set `ADMIN_BOOTSTRAP_EMAIL=admin@gmail.com` and `ADMIN_BOOTSTRAP_PASSWORD` in the untracked
 `backend/.env` before starting the backend. The bootstrap creates the protected Super Admin account
 once. Do not put the password or encryption key in source control, the frontend environment, or logs.
@@ -66,7 +79,7 @@ prevents decrypting the saved authenticator secret. Generate one using:
 
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+.\.venv313\Scripts\python.exe -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
 After the first Super Admin password is accepted and its account appears in the database, remove
@@ -117,7 +130,7 @@ price per month, compares baselines and ML regressors using rolling validation t
 2025, and refits the selected model through the latest available month for a 12-month forecast.
 
 ```powershell
-.\.venv\Scripts\python.exe -m backend.ml.training.component04.train_combined_auction_price
+.\backend\.venv313\Scripts\python.exe -m backend.ml.training.component04.train_combined_auction_price
 ```
 
 The API endpoint is `/api/component04/combined-auction-price`; its chart and test predictions appear
@@ -130,27 +143,89 @@ The separate growing-zone auction pipeline stores its model metadata in
 
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe ml\preprocessing\component04\clean_auction_data.py
-.\.venv\Scripts\python.exe ml\training\component04\train_lstm.py
+.\.venv313\Scripts\python.exe ml\preprocessing\component04\clean_auction_data.py
+.\.venv313\Scripts\python.exe ml\training\component04\train_lstm.py
 ```
 
-### Run Backend
+### Expected Yield Trends Data and Model
+
+The yield trends page needs both `expected_yield.csv` and a trained CatBoost model. These files are
+local ML assets and are not included in Git. If they are missing, download the CSV from the
+[shared Component 02 Drive folder](https://drive.google.com/drive/folders/1Moskz5hyprCawPvALQKVCcytnN0asU69?usp=sharing),
+then, from the `backend` directory, run:
+
+```powershell
+$dataDir = "ml\datasets\raw\component02\expected_yield_prediction"
+New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
+Invoke-WebRequest "https://drive.google.com/uc?export=download&id=11RnmYX_eaYEbv4fxQMumyBNCtC6gBkDl" -OutFile "$dataDir\expected_yield.csv"
+.\.venv313\Scripts\python.exe -m ml.preprocessing.component02.expected_yield_prediction.split_dataset
+.\.venv313\Scripts\python.exe -m ml.training.component02.expected_yield_prediction.catboost.catboost_train
+```
+
+The training pipeline uses 2016–2023 for training, 2024 for validation, and keeps 2025 held out
+for testing. It writes the model to
+`backend/ml/models/component02/expected_yield_prediction/catboost/catboost_yield.cbm`.
+
+### Run the Project Locally (Windows)
+
+Prerequisites: Python 3.13, Node.js 20.19+ (or 22.12+), and npm. Open the
+`AI-Smart-Tea-Ecosystem` folder in VS Code and use PowerShell terminals.
+
+#### One-time setup
+
+If `backend\.venv313` already exists and works, skip the Python environment creation and
+dependency-install steps. Otherwise, install Python 3.13 and run:
 
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe run.py
+py -3.13 -m venv .venv313
+.\.venv313\Scripts\python.exe -m pip install --upgrade pip
+.\.venv313\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-### Run Dashboard
+In a second terminal, install the frontend dependencies once:
+
+```powershell
+cd frontend
+npm ci
+```
+
+The sample backend environment is for local development and leaves authentication disabled on
+localhost. Keep `backend/.env` local; do not commit credentials or secrets.
+
+#### Start the application
+
+**Terminal 1 — backend** (leave it running):
+
+```powershell
+cd backend
+.\.venv313\Scripts\python.exe run.py
+```
+
+**Terminal 2 — frontend** (leave it running):
 
 ```powershell
 cd frontend
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal, usually:
+Open the Vite URL shown in the terminal, usually `http://localhost:5173`. The frontend sends
+`/api` requests to the backend at `http://127.0.0.1:8000`. Stop either server with **Ctrl+C** in
+its terminal.
 
-- `http://localhost:5173`
+#### Troubleshooting
+
+- **`did not find executable at ...Python314\python.exe`**: the existing `.venv` was created
+  using a Python install that is no longer at that path. Do not use that broken environment.
+  Use the verified `backend\.venv313` in this workspace, or recreate it using the one-time setup
+  steps above.
+- **Vite reports `ECONNREFUSED 127.0.0.1:8000`**: start the backend first and leave its terminal
+  running; then start or refresh the frontend.
+- **A Component 02 model-weights warning appears**: the API can still start, but endpoints that
+  require those model files will return 503 until the weights are provided.
+
+To confirm the backend is responding, open `http://127.0.0.1:8000/docs`.
 # AI Smart Tea Ecosystem — Component 03
 
 AI-powered tea grade, composition, purity, defect, and quality analysis
