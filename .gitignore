@@ -496,3 +496,5 @@ backend/.env
 
 backend/.env
 config.bat
+config.bat
+node_modules
