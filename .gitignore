@@ -105,12 +105,20 @@ desktop.ini
 __pycache__/
 *.py[cod]
 *$py.class
+__pycache__/
+*.py[cod]
+*$py.class
+main.cpy
 
 .venv/
 venv/
 .env/
 .venv312/
 .venv*/
+ 
+
+__pycache__/
+*.py[cod]
 
 /backend/.env
 !.env.example
@@ -134,6 +142,9 @@ yarn-error.log*
 # ML training artifacts
 /backend/ml/datasets/
 /backend/data/component04/passport_ledger.jsonl
+/backend/data/rbac.sqlite3
+/backend/data/rbac.sqlite3-shm
+/backend/data/rbac.sqlite3-wal
 backend/ml/**/*.joblib
 backend/ml/**/*.keras
 *.joblib

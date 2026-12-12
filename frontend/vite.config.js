@@ -8,10 +8,8 @@ var module = { exports: {} };
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  appType: 'spa',
+  plugins: [react()],
   server: {
-    host: '0.0.0.0',
     port: 5173,
     strictPort: true,
     proxy: {

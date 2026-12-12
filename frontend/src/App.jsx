@@ -7,6 +7,7 @@ import { matchRoute } from './lib/routes'
 import { authEnabled, useAuth } from './lib/auth-context'
 import { canAccessPage } from './lib/permissions'
 import { AuthPage, PublicPassportPage } from './pages/AuthPages'
+import SuperAdminInvitePage from './pages/SuperAdminInvitePage'
 
 const LandingPage = lazy(() => import('./pages/LandingPage'))
 
@@ -150,6 +151,8 @@ function App() {
   if (route.key === 'public-passport') return <PublicPassportPage publicId={route.publicId} />
   if (authEnabled && (route.key === 'login' || route.key === 'signup')) return <AuthPage mode={route.key} />
   if (!authEnabled && (route.key === 'login' || route.key === 'signup')) return <LoadingState label="Opening workspace…" />
+  if (route.key === 'super-admin-invite') return <SuperAdminInvitePage />
+  if (route.key === 'login' || route.key === 'signup') return <AuthPage mode={route.key} />
   if (route.key === 'landing') return landing
   // Logged-out visitors to "/" get the landing page; keep it dark while the session check runs.
   if (authEnabled && route.key === 'home' && (loading || !user)) return loading ? <main className="landing" /> : landing
