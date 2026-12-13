@@ -1,0 +1,14 @@
+{
+  "model": "Last month baseline",
+  "mae_lkr": 19.9758333333333,
+  "rmse_lkr": 25.279160884016683,
+  "mape": 1.7254360304215715,
+  "train_start": "2016-01-01",
+  "train_end": "2024-12-01",
+  "test_start": "2025-01-01",
+  "test_end": "2025-12-01",
+  "latest_observation": "2026-07-01",
+  "future_horizon_months": 12,
+  "target": "monthly average auction price (LKR/kg)",
+  "selection": "lowest RMSE across expanding rolling validation folds before 2025"
+}
