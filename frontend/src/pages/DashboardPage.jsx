@@ -118,15 +118,15 @@ export default function DashboardPage() {
     <div className="page-stack">
       <PageHeader
         eyebrow="Component 04 · Auction price intelligence"
-        title="Auction Price Forecast"
-        description="See where Colombo tea auction prices are heading for each growing zone, how sure the model is, and what it means for your next sale."
-        note="Forecasts are estimates from past auction prices. They don't account for sudden events such as weather shocks or policy changes."
+        title={error ? 'Tea Price History' : 'Auction Price Forecast'}
+        description={error ? 'View export FOB price history from Google Drive. Growing-zone auction forecasts require a separate auction dataset and trained model outputs.' : 'See where Colombo tea auction prices are heading for each growing zone, how sure the model is, and what it means for your next sale.'}
+        note={error ? 'Export FOB values reflect export sales. Growing-zone auction prices and forecasts are unavailable from this workbook.' : "Forecasts are estimates from past auction prices. They don't account for sudden events such as weather shocks or policy changes."}
       />
 
       <CombinedAuctionPriceForecast />
 
       {loading && !dashboard && <LoadingState label="Loading auction price forecast…" />}
-      {error && <ErrorState message={`Auction price forecast unavailable: ${error}`} onRetry={reload} />}
+      {error && <Card icon="trend" title="Growing-zone forecasts unavailable" description="The connected export workbook has no growing-zone auction observations or trained forecast results."><button type="button" className="btn btn-secondary btn-sm" onClick={reload}>Check auction forecasts again</button></Card>}
 
       {dashboard && current && (
         <>

@@ -499,3 +499,7 @@ config.bat
 
 # Local environment files may contain credentials.
 !.env.example
+
+# Local environment credentials
+!.env.example
+!.env.*.example

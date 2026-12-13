@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 from dotenv import load_dotenv
+from app.services.component04 import data_source
 from app.services.component04.zone_intelligence import calculate_zone_quality
 
 
@@ -44,12 +45,12 @@ def _load_context(question: str, preferences: dict) -> tuple[list[dict], dict]:
     history_file = DATA_DIR / "export_demand_monthly.csv"
     forecast_file = DATA_DIR / "export_demand_forecast.csv"
     metrics_file = DATA_DIR / "export_demand_metrics.json"
-    if not all(path.exists() for path in (history_file, forecast_file, metrics_file)):
+    if not all(data_source.exists(path) for path in (history_file, forecast_file, metrics_file)):
         raise FileNotFoundError("Train the export-demand model before requesting advice.")
 
-    history = pd.read_csv(history_file, parse_dates=["date"])
-    forecast = pd.read_csv(forecast_file, parse_dates=["date"])
-    metrics = json.loads(metrics_file.read_text(encoding="utf-8"))
+    history = data_source.read_csv(history_file, parse_dates=["date"])
+    forecast = data_source.read_csv(forecast_file, parse_dates=["date"])
+    metrics = data_source.read_json(metrics_file)
     if len(history) < 12 or forecast.empty:
         raise ValueError("The export-demand history or forecast is incomplete.")
 

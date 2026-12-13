@@ -13,6 +13,7 @@ import { Card, ErrorState, LoadingState, StatCard } from '../../components/ui'
 import { chartTheme } from '../../lib/chartTheme'
 import { formatDate as month, formatNumber as number } from '../../lib/format'
 import { endpoints, useApi } from '../../services/api'
+import DriveExportPriceHistory from './DriveExportPriceHistory'
 
 export default function CombinedAuctionPriceForecast() {
   const { data, error, reload } = useApi(endpoints.combinedAuctionPrice)
@@ -36,6 +37,7 @@ export default function CombinedAuctionPriceForecast() {
   const testAccuracy = 100 - Number(data?.metrics?.mape ?? 100)
 
   if (!data) {
+    if (error) return <DriveExportPriceHistory />
     return (
       <Card icon="coins" title="Combined Auction Price Forecast">
         {error ? <ErrorState compact message={error} onRetry={reload} /> : <LoadingState compact label="Loading model forecast…" />}

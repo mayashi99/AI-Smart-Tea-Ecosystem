@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 
 import pandas as pd
@@ -21,6 +20,9 @@ from app.services.component04.export_advisor import make_recommendations
 from app.services.component04.export_readiness import calculate_export_readiness
 from app.services.component04.geopolitical_risk import get_geopolitical_risk_snapshot
 from app.services.component04.zone_intelligence import calculate_zone_quality, get_zone_intelligence_data
+from app.services.component04 import data_source
+from app.services.component04.drive_export_history import get_drive_export_prices
+from app.services.component04.geopolitical_risk import TradeRiskSourceError
 
 
 router = APIRouter(prefix="/api/component04", tags=["component04"])
@@ -86,9 +88,10 @@ USD_FORECAST_DIR = DATA_DIR / "usd_forecasting"
 USD_MODEL_NAMES = ("ridge", "extra_trees")
 
 def read_csv(path: Path) -> pd.DataFrame:
-    if not path.exists():
-        raise HTTPException(status_code=404, detail=f"Missing file: {path.name}")
-    return pd.read_csv(path)
+    try:
+        return data_source.read_csv(path)
+    except (OSError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 @router.get("/train-output")
@@ -192,10 +195,8 @@ def get_train_output(user: dict = Depends(require_permission("dashboard:view")))
 @router.get("/export-demand")
 def get_export_demand(user: dict = Depends(require_permission("forecast:view"))):
     """Return monthly export volume history, holdout predictions, and forecast."""
-    if not EXPORT_METRICS_FILE.exists():
-        raise HTTPException(status_code=404, detail="Export demand model is not trained yet")
     try:
-        metrics = json.loads(EXPORT_METRICS_FILE.read_text(encoding="utf-8"))
+        metrics = data_source.read_json(EXPORT_METRICS_FILE)
         forecast = read_csv(EXPORT_FORECAST_FILE)
         test_predictions = read_csv(EXPORT_TEST_FILE)
         model_comparison = read_csv(EXPORT_COMPARISON_FILE)
@@ -211,13 +212,20 @@ def get_export_demand(user: dict = Depends(require_permission("forecast:view")))
     }
 
 
+@router.get("/export-price-history")
+def get_export_price_history(user: dict = Depends(require_permission("dashboard:view"))):
+    """Drive export FOB observations; these are not auction forecasts."""
+    try:
+        return get_drive_export_prices()
+    except (TradeRiskSourceError, ValueError, OSError, ImportError) as exc:
+        raise HTTPException(status_code=503, detail=f"Could not load Drive export prices: {exc}") from exc
+
+
 @router.get("/combined-auction-price")
 def get_combined_auction_price(user: dict = Depends(require_permission("dashboard:view"))):
     """Return best-model monthly price forecast from the combined workbook."""
-    if not COMBINED_PRICE_METRICS_FILE.exists():
-        raise HTTPException(status_code=404, detail="Combined auction price model is not trained yet")
     try:
-        metrics = json.loads(COMBINED_PRICE_METRICS_FILE.read_text(encoding="utf-8"))
+        metrics = data_source.read_json(COMBINED_PRICE_METRICS_FILE)
         return {
             "metrics": metrics,
             "history": read_csv(DATA_DIR / "combined_auction_price_monthly.csv").to_dict(orient="records"),
@@ -240,7 +248,7 @@ def get_usd_forecast(user: dict = Depends(require_permission("usd_forecast:view"
         for model_name in USD_MODEL_NAMES
         for filename in ("forecast.csv", "test_predictions.csv")
     )
-    missing_files = [path.name for path in required_files if not path.exists()]
+    missing_files = [path.name for path in required_files if not data_source.exists(path)]
     if missing_files:
         raise HTTPException(
             status_code=404,
@@ -248,7 +256,7 @@ def get_usd_forecast(user: dict = Depends(require_permission("usd_forecast:view"
         )
     try:
         return {
-            "metadata": json.loads(metadata_file.read_text(encoding="utf-8")),
+            "metadata": data_source.read_json(metadata_file),
             "model_comparison": read_csv(comparison_file).to_dict(orient="records"),
             "forecasts": {
                 model_name: read_csv(USD_FORECAST_DIR / model_name / "forecast.csv").to_dict(orient="records")
@@ -271,7 +279,7 @@ def post_export_advisor(request: ExportAdvisorRequest, user: dict = Depends(requ
         if request.zone and (request.climate_suitability is None or request.export_success_rate is None):
             raise HTTPException(status_code=422, detail="Zone recommendations require climate suitability and export success scores.")
         return make_recommendations(request.question, preferences)
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, data_source.DriveDataError) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except (ValueError, KeyError) as exc:
         raise HTTPException(status_code=422, detail=f"Could not prepare grounded advice: {exc}") from exc
@@ -284,7 +292,7 @@ def post_export_readiness(request: ExportReadinessRequest, user: dict = Depends(
         raise HTTPException(status_code=422, detail=f"documents must contain exactly: {', '.join(sorted(expected_documents))}")
     try:
         return calculate_export_readiness(request.model_dump())
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, data_source.DriveDataError) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except (ValueError, KeyError, OSError) as exc:
         raise HTTPException(status_code=500, detail=f"Could not calculate export readiness: {exc}") from exc
@@ -408,7 +416,7 @@ def get_public_digital_passport(public_id: str):
 def get_zone_intelligence(user: dict = Depends(require_permission("market:view"))):
     try:
         return get_zone_intelligence_data()
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, data_source.DriveDataError) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except (ValueError, KeyError, OSError) as exc:
         raise HTTPException(status_code=500, detail=f"Could not prepare zone intelligence data: {exc}") from exc
@@ -426,7 +434,7 @@ def get_geopolitical_risk(
 def post_zone_intelligence_score(request: ZoneQualityRequest, user: dict = Depends(require_permission("zone_score:calculate"))):
     try:
         return calculate_zone_quality(**request.model_dump())
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, data_source.DriveDataError) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except (ValueError, KeyError, OSError) as exc:
         raise HTTPException(status_code=422, detail=f"Could not calculate zone quality score: {exc}") from exc
