@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { AuthContext } from './auth-context'
+import { AuthContext, authEnabled, developmentUser } from './auth-context'
 import { endpoints, postJSON } from '../services/api'
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [user, setUser] = useState(authEnabled ? null : developmentUser)
+  const [loading, setLoading] = useState(authEnabled)
 
   useEffect(() => {
+    if (!authEnabled) return undefined
     let active = true
     fetch(endpoints.currentUser, { credentials: 'include' })
       .then(async (response) => {
@@ -22,6 +23,7 @@ export function AuthProvider({ children }) {
   }, [])
 
   const logout = useCallback(async () => {
+    if (!authEnabled) return
     await postJSON(endpoints.logout, {}, 'Could not sign out')
     setUser(null)
   }, [])

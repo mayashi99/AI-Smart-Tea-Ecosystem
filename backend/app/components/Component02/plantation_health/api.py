@@ -42,16 +42,36 @@ from DL.utils.component02.paths import PLANTATION_PRODUCTION_MODEL
 
 
 MODEL_PATH = PLANTATION_PRODUCTION_MODEL
-model = load_model()
+model = None
 
 
-print("=" * 70)
-print("COMPONENT 02 - PLANTATION HEALTH API")
-print("=" * 70)
+def get_plantation_model():
+    """Load the YOLO11 plantation health model on first use."""
+    global model
+    if model is None:
+        try:
+            model = load_model()
+        except FileNotFoundError as exc:
+            raise HTTPException(
+                status_code=503,
+                detail=f"Plantation health YOLO11 model file is not installed at {MODEL_PATH}.",
+            ) from exc
+    return model
 
-print("YOLO11 model loaded successfully")
-print(f"Model  : {MODEL_PATH}")
-print(f"Classes: {model.names}")
+
+if MODEL_PATH.exists():
+    try:
+        model = load_model()
+        print("=" * 70)
+        print("COMPONENT 02 - PLANTATION HEALTH API")
+        print("=" * 70)
+        print("YOLO11 model loaded successfully")
+        print(f"Model  : {MODEL_PATH}")
+        print(f"Classes: {model.names}")
+    except Exception as exc:
+        print(f"[Component 02] Deferred YOLO11 plantation health model load: {exc}")
+else:
+    print(f"[Component 02] Plantation health model not found at {MODEL_PATH}; endpoints will return 503 until weights are added.")
 
 
 # ============================================================
@@ -106,7 +126,7 @@ router = APIRouter(
 
 def extract_health_prediction(probabilities):
     """Convert model output into the API's healthy/low_health categories."""
-    return extract_health_prediction_for_model(probabilities, model)
+    return extract_health_prediction_for_model(probabilities, get_plantation_model())
 
 
 # ============================================================
@@ -877,10 +897,10 @@ def health_check():
             "YOLO11",
 
         "classes":
-            model.names,
+            model.names if model is not None else {},
 
         "status":
-            "ready"
+            "ready" if model is not None else "model_missing"
     }
 
 
@@ -997,7 +1017,7 @@ async def predict_image(
         # YOLO11 prediction
         # ----------------------------------------------------
 
-        results = model.predict(
+        results = get_plantation_model().predict(
 
             source=str(temp_path),
 
@@ -1303,7 +1323,7 @@ async def assess_plantation(
         # 3. YOLO11 IMAGE ANALYSIS
         # ====================================================
 
-        results = model.predict(
+        results = get_plantation_model().predict(
             source=[str(path) for path in temp_paths],
             imgsz=224,
             device="mps",

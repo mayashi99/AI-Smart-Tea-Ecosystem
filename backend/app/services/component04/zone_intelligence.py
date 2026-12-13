@@ -1,7 +1,7 @@
 """Explainable zone quality scoring using auction evidence and declared indicators."""
 from pathlib import Path
 
-import pandas as pd
+from app.services.component04 import data_source
 
 
 DATA_DIR = Path(__file__).resolve().parents[3] / "ml" / "datasets" / "processed" / "component04"
@@ -17,9 +17,7 @@ WEIGHTS = {
 
 
 def get_zone_intelligence_data() -> dict:
-    if not AUCTION_FILE.exists():
-        raise FileNotFoundError("Prepare the auction price dataset before loading zone intelligence.")
-    frame = pd.read_csv(AUCTION_FILE, parse_dates=["auction_date"])
+    frame = data_source.read_csv(AUCTION_FILE, parse_dates=["auction_date"])
     frame = frame[frame["growing_zone"].isin(ZONE_NAMES)].copy()
     frame = frame.dropna(subset=["auction_date", "quantity_kg", "avg_price_lkr"])
     months = sorted(frame["auction_date"].dt.to_period("M").unique())
