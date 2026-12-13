@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { steps, sources } from './guideData'
 import { guideMeasurements } from './guideMeasurements'
 import { visualGuideData } from './visualGuideData'
@@ -69,6 +69,7 @@ function todayString() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
 export default function TeaCultivationGuide() {
+  const contentRef = useRef(null)
   const [active, setActive] = useState('overview')
   const [query, setQuery] = useState('')
   const [date, setDate] = useState('')
@@ -79,7 +80,13 @@ export default function TeaCultivationGuide() {
   const selectedGroup = guideGroups.find(group => group.topics.includes(active))
   const orderedTopics = guideGroups.flatMap(group => group.topics)
   const utilityNavigation = [['calendar', 'Maintenance calendar']]
-  function navigate(id) { setActive(id); setQuery('') }
+  function navigate(id) {
+    setActive(id)
+    setQuery('')
+    requestAnimationFrame(() => {
+      contentRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
+    })
+  }
   return <div className="cultivation-page min-h-screen px-4 py-8 text-slate-800 sm:px-6 lg:px-8">
     <div className="mx-auto max-w-7xl">
       <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
@@ -96,7 +103,7 @@ export default function TeaCultivationGuide() {
           {query.trim() && !visibleSteps.length && <p className="py-4 text-sm text-slate-500">No topics found. Try “water” or “පොහොර”.</p>}
           <nav aria-label="Guide tools" className="mt-5 space-y-1 border-t border-slate-100 pt-4">{utilityNavigation.map(([id, title]) => <button key={id} onClick={() => navigate(id)} aria-current={id === active ? 'page' : undefined} className={`block w-full rounded-lg px-3 py-2 text-left text-xs ${active === id ? 'bg-emerald-50 font-bold text-emerald-900' : 'text-slate-500 hover:bg-slate-50'}`}>{title}</button>)}</nav>
         </aside>
-        <main className="min-w-0 space-y-6">
+        <main ref={contentRef} className="min-w-0 space-y-6">
           {active === 'overview' && <section><p className="text-xs font-bold uppercase tracking-wider text-emerald-700">A clear path from nursery to harvest</p><h2 className="mt-2 text-2xl font-bold">Five stages. Every action illustrated.</h2><p className="mt-3 text-sm leading-8 text-slate-500">ඔබේ වගාවට අදාළ අදියර තෝරන්න. ඒ යටතේ ඇති සියලු උපදෙස් pictures සමඟ පිළිවෙළට බලන්න.</p><div className="cultivation-stage-grid">{guideGroups.map((group, index) => <StageCard key={group.id} group={group} index={index} onSelect={() => navigate(group.topics[0])} />)}</div></section>}
           {selectedGroup && <section aria-label="Topics in this stage" className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5"><p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Stage {guideGroups.indexOf(selectedGroup) + 1} of 5 · {selectedGroup.title}</p><div className="mt-3 flex flex-wrap gap-2">{selectedGroup.topics.map((id, index) => <button key={id} aria-current={active === id ? 'page' : undefined} onClick={() => navigate(id)} className={`rounded-xl border px-4 py-2.5 text-sm ${active === id ? 'border-emerald-900 bg-emerald-900 font-semibold text-white' : 'border-slate-200 text-slate-600 hover:border-emerald-300'}`}>{index + 1}. {steps.find(step => step.id === id).title}</button>)}</div></section>}
           {selected && <article className="cultivation-topic"><InstructionFlow guide={selected} />{selected.table && <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200"><table className="w-full text-left text-sm"><thead className="bg-emerald-50 text-emerald-950"><tr>{selected.table.headers.map(header => <th key={header} className="px-4 py-4">{header}</th>)}</tr></thead><tbody>{selected.table.rows.map(row => <tr key={row[0]} className="border-t border-slate-100">{row.map(cell => <td key={cell} className="px-4 py-4 leading-7">{cell}</td>)}</tr>)}</tbody></table></div>}<div className="mt-6 grid gap-4 sm:grid-cols-2">{selected.sections.map(section => <section key={section.title} className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4"><h3 className="font-semibold text-emerald-950">{section.title}</h3><p className="mt-2 text-sm leading-8 text-slate-600">{section.text}</p></section>)}</div>
