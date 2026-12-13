@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect } from 'react'
+import './styles.css'
 import Icon from './components/Icon'
 import { Link, LoadingState } from './components/ui'
 import AppShell from './layout/AppShell'
@@ -24,6 +25,7 @@ const component02RouteKeys = new Set([
 ])
 
 const HomePage = lazy(() => import('./pages/HomePage'))
+const Component01App = lazy(() => import('./components/Component01/Component01App.jsx'))
 const DashboardPage = lazy(() => import('./pages/DashboardPage'))
 const TeaGradePage = lazy(() => import('./pages/component03/TeaGradePage'))
 const MarketAnalysisPage = lazy(() => import('./pages/MarketAnalysisPage'))
@@ -132,7 +134,7 @@ function NotFound() {
   )
 }
 
-function App() {
+export default function App() {
   const { path } = useLocation()
   const { user, loading } = useAuth()
   const route = matchRoute(path)
@@ -191,7 +193,9 @@ function App() {
     >
       <ErrorBoundary key={path}>
         <Suspense fallback={<LoadingState label="Loading page…" />}>
-          {route.key === 'workspace' ? (
+          {route.item?.component01Page ? (
+            <Component01App embedded page={route.item.component01Page} onNavigate={(page) => navigate(`/component01/${page}`)} />
+          ) : route.key === 'workspace' ? (
             <WorkspacePage key={path} role={route.role || 'seller'} />
           ) : Page ? (
             <Page key={path} />
@@ -204,4 +208,3 @@ function App() {
   )
 }
 
-export default App
