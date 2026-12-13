@@ -1,0 +1,1 @@
+import{Q as e,tt as t}from"./index-DcKLXimm.js";import{J as n,t as r}from"./CartesianChart-BU-g42oC.js";var i=t(e()),a=[`axis`,`item`],o=(0,i.forwardRef)((e,t)=>i.createElement(r,{chartName:`BarChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:n,categoricalChartProps:e,ref:t}));export{o as t};
