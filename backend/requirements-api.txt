@@ -1,0 +1,6 @@
+# Runtime dependencies for app.main (model training uses requirements.txt).
+fastapi
+uvicorn
+pandas
+requests
+python-dotenv
