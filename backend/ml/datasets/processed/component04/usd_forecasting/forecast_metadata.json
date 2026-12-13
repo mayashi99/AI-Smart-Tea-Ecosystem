@@ -1,0 +1,14 @@
+{
+  "target": "USD/LKR exchange rate (LKR per USD)",
+  "frequency": "daily trading observations; forecast dates use weekdays",
+  "forecast_horizon_business_days": 30,
+  "selection": "ranked by chronological validation MAE, then RMSE",
+  "training_observations": 3484,
+  "training_start": "2011-01-20",
+  "training_end": "2026-10-16",
+  "validation_start": "2022-06-24",
+  "validation_end": "2023-11-27",
+  "test_start": "2023-11-28",
+  "test_end": "2026-10-16",
+  "best_model": "ridge"
+}

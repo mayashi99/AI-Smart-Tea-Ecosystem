@@ -66,9 +66,6 @@ ENV/
 .venv*/
 
 # Environment variables and secrets
-.env
-.env.*
-.env.local
 !.env.example
 
 # Testing and linting caches
@@ -102,28 +99,31 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
-.vscode/
 .idea/
 *.swp
 *.swo
 __pycache__/
 *.py[cod]
 *$py.class
+__pycache__/
+*.py[cod]
+*$py.class
+main.cpy
 
 .venv/
 venv/
 .env/
 .venv312/
 .venv*/
+ 
 
-.env
+__pycache__/
+*.py[cod]
+
 /backend/.env
-.env.*
 !.env.example
 
 
-.env
-.env.*
 !.env.example
 backend/.env
 
@@ -142,6 +142,9 @@ yarn-error.log*
 # ML training artifacts
 /backend/ml/datasets/
 /backend/data/component04/passport_ledger.jsonl
+/backend/data/rbac.sqlite3
+/backend/data/rbac.sqlite3-shm
+/backend/data/rbac.sqlite3-wal
 backend/ml/**/*.joblib
 backend/ml/**/*.keras
 *.joblib

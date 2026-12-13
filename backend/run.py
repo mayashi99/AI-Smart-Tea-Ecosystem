@@ -21,4 +21,7 @@ def use_project_venv():
 
 if __name__ == "__main__":
     use_project_venv()
-    uvicorn.run("app.main:app", host=os.getenv("HOST", "0.0.0.0"), port=int(os.getenv("PORT", "8000")), reload=True)
+    os.environ.setdefault("APP_ENV", "development")
+    os.environ.setdefault("AUTH_ENABLED", "false")
+    default_host = "127.0.0.1" if os.environ["APP_ENV"].lower() == "development" else "0.0.0.0"
+    uvicorn.run("app.main:app", host=os.getenv("HOST", default_host), port=int(os.getenv("PORT", "8000")), reload=True)

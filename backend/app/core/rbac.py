@@ -1,5 +1,6 @@
 """Database-backed roles, sessions, audit records, and passport ownership."""
 import hashlib
+import ipaddress
 import os
 import secrets
 import sqlite3
@@ -139,6 +140,14 @@ def _initialize_postgres(connection: _PostgresConnection) -> None:
             expires_at TEXT NOT NULL,
             created_at TEXT NOT NULL
         )""",
+        """CREATE TABLE IF NOT EXISTS super_admin_invites (
+            token_hash TEXT PRIMARY KEY,
+            email TEXT NOT NULL,
+            display_name TEXT NOT NULL,
+            inviter_user_id BIGINT REFERENCES users(id) ON DELETE SET NULL,
+            expires_at TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )""",
         """CREATE TABLE IF NOT EXISTS audit_log (
             id BIGSERIAL PRIMARY KEY,
             actor_user_id BIGINT REFERENCES users(id) ON DELETE SET NULL,
@@ -157,6 +166,7 @@ def _initialize_postgres(connection: _PostgresConnection) -> None:
             created_at TEXT NOT NULL
         )""",
         "CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_unique ON users (LOWER(email))",
+        "CREATE UNIQUE INDEX IF NOT EXISTS super_admin_invites_email_lower_unique ON super_admin_invites (LOWER(email))",
     )
     for statement in statements:
         connection.execute(statement)
@@ -239,6 +249,14 @@ def connect() -> sqlite3.Connection | _PostgresConnection:
             expires_at TEXT NOT NULL,
             created_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS super_admin_invites (
+            token_hash TEXT PRIMARY KEY,
+            email TEXT NOT NULL,
+            display_name TEXT NOT NULL,
+            inviter_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+            expires_at TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS audit_log (
             id INTEGER PRIMARY KEY,
             actor_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
@@ -256,6 +274,8 @@ def connect() -> sqlite3.Connection | _PostgresConnection:
             public_id TEXT NOT NULL UNIQUE,
             created_at TEXT NOT NULL
         );
+        CREATE UNIQUE INDEX IF NOT EXISTS super_admin_invites_email_lower_unique
+            ON super_admin_invites (LOWER(email));
         """
     )
     user_columns = {row["name"] for row in connection.execute("PRAGMA table_info(users)")}
@@ -354,6 +374,17 @@ def create_session(user_id: int) -> tuple[str, str]:
 
 
 def user_from_request(request: Request) -> dict:
+    if _development_auth_bypass(request):
+        return {
+            "id": None,
+            "email": "development@localhost",
+            "display_name": "Development User",
+            "role": "export_manager",
+            "active": 1,
+            "is_super_admin": 0,
+            "approval_status": "approved",
+        }
+
     token = request.cookies.get(SESSION_COOKIE)
     if not token:
         raise HTTPException(status_code=401, detail="Sign in is required")
@@ -389,6 +420,18 @@ def user_from_request(request: Request) -> dict:
             ):
                 raise HTTPException(status_code=403, detail="CSRF token is missing or invalid")
         return dict(row)
+
+
+def _development_auth_bypass(request: Request) -> bool:
+    auth_disabled = os.getenv("AUTH_ENABLED", "true").strip().lower() in {"0", "false", "no"}
+    if not auth_disabled or os.getenv("APP_ENV", "").strip().lower() != "development":
+        return False
+    if request.client is None:
+        return False
+    try:
+        return ipaddress.ip_address(request.client.host).is_loopback
+    except ValueError:
+        return False
 
 
 def require_permission(permission: str):

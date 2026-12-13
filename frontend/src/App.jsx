@@ -4,9 +4,10 @@ import { Link, LoadingState } from './components/ui'
 import AppShell from './layout/AppShell'
 import { navigate, useLocation } from './lib/router'
 import { matchRoute } from './lib/routes'
-import { useAuth } from './lib/auth-context'
+import { authEnabled, useAuth } from './lib/auth-context'
 import { canAccessPage } from './lib/permissions'
 import { AuthPage, PublicPassportPage } from './pages/AuthPages'
+import SuperAdminInvitePage from './pages/SuperAdminInvitePage'
 
 const LandingPage = lazy(() => import('./pages/LandingPage'))
 
@@ -27,6 +28,7 @@ const TeaGradePage = lazy(() => import('./pages/component03/TeaGradePage'))
 const MarketAnalysisPage = lazy(() => import('./pages/MarketAnalysisPage'))
 const ExportDemandPage = lazy(() => import('./pages/component04/ExportDemandPage'))
 const UsdForecastPage = lazy(() => import('./pages/component04/UsdForecastPage'))
+const GeopoliticalRiskPage = lazy(() => import('./pages/component04/GeopoliticalRiskPage'))
 const ExportReadinessPage = lazy(() => import('./pages/component04/ExportReadinessPage'))
 const ExportAdvisorPage = lazy(() => import('./pages/component04/ExportAdvisorPage'))
 const DigitalPassportPage = lazy(() => import('./pages/component04/DigitalPassportPage'))
@@ -50,6 +52,7 @@ const pages = {
   market: MarketAnalysisPage,
   forecast: ExportDemandPage,
   'usd-forecast': UsdForecastPage,
+  'geopolitical-risk': GeopoliticalRiskPage,
   readiness: ExportReadinessPage,
   insights: ExportAdvisorPage,
   traceability: DigitalPassportPage,
@@ -140,26 +143,29 @@ function App() {
   }, [route.item, route.key])
 
   useEffect(() => {
-    if (user && (route.key === 'login' || route.key === 'signup')) navigate('/')
+    if ((!authEnabled || user) && (route.key === 'login' || route.key === 'signup')) navigate('/')
   }, [user, route.key])
 
   const landing = <Suspense fallback={<main className="landing" />}><LandingPage /></Suspense>
 
   if (route.key === 'public-passport') return <PublicPassportPage publicId={route.publicId} />
+  if (authEnabled && (route.key === 'login' || route.key === 'signup')) return <AuthPage mode={route.key} />
+  if (!authEnabled && (route.key === 'login' || route.key === 'signup')) return <LoadingState label="Opening workspace…" />
+  if (route.key === 'super-admin-invite') return <SuperAdminInvitePage />
   if (route.key === 'login' || route.key === 'signup') return <AuthPage mode={route.key} />
   if (route.key === 'landing') return landing
   // Logged-out visitors to "/" get the landing page; keep it dark while the session check runs.
-  if (route.key === 'home' && (loading || !user)) return loading ? <main className="landing" /> : landing
+  if (authEnabled && route.key === 'home' && (loading || !user)) return loading ? <main className="landing" /> : landing
   if (loading) return <LoadingState label="Verifying your account…" />
-  if (!user) return <AuthPage mode="login" />
+  if (authEnabled && !user) return <AuthPage mode="login" />
   if (route.key === 'not-found') {
     return <AppShell activeKey=""><NotFound /></AppShell>
   }
 
   const workspaceRole = { seller: 'farmer_seller', 'tea-board': 'export_manager', buyer: 'viewer_buyer' }[route.role]
-  const allowed = route.key === 'workspace'
+  const allowed = !authEnabled || (route.key === 'workspace'
     ? user.role === workspaceRole
-    : canAccessPage(user.role, route.key)
+    : canAccessPage(user.role, route.key))
 
   if (!allowed) {
     return (
