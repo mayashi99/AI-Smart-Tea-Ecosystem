@@ -69,7 +69,7 @@ export default function MarketAnalysisPage() {
         </Card>
 
         <Card icon="globe" title="Buyer share by zone" description="Share of recent auction quantity.">
-          {!zones.data ? <LoadingState compact /> : (
+          {zones.error ? <ErrorState compact message={zones.error} onRetry={zones.reload} /> : !zones.data ? <LoadingState compact /> : (
             <>
               <div className="chart-box is-short">
                 <ResponsiveContainer width="100%" height="100%">

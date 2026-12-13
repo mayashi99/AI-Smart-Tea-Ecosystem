@@ -6,6 +6,7 @@ export const endpoints = {
   trainOutput: import.meta.env.VITE_API_URL || `${API_BASE}/train-output`,
   exportDemand: `${API_BASE}/export-demand`,
   combinedAuctionPrice: `${API_BASE}/combined-auction-price`,
+  exportPriceHistory: `${API_BASE}/export-price-history`,
   usdForecast: `${API_BASE}/usd-forecast`,
   geopoliticalRisk: `${API_BASE}/geopolitical-risk`,
   exportAdvisor: `${API_BASE}/export-advisor`,
