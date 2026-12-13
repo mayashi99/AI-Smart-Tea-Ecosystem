@@ -7,14 +7,18 @@ export const navItems = [
   { key: 'market', group: 'intelligence', label: 'Market Analysis', path: '/market-analysis', aliases: ['/zone-intelligence'], icon: 'bars', description: 'Zone prices, buyer share and Zone Quality Score.' },
   { key: 'forecast', group: 'intelligence', label: 'Demand Forecast', path: '/demand-forecast', aliases: ['/export-demand'], icon: 'trend', description: '12-month ML export demand forecast.' },
   { key: 'usd-forecast', group: 'intelligence', label: 'USD/LKR Forecast', path: '/usd-forecast', icon: 'globe', description: 'Compare daily USD/LKR exchange-rate forecasts.' },
+  { key: 'geopolitical-risk', group: 'intelligence', label: 'Global Trade Risk', path: '/geopolitical-risk', icon: 'shield', description: 'Monitor geopolitical headlines against Sri Lankan tea export exposure.' },
   { key: 'readiness', group: 'intelligence', label: 'Export Readiness', path: '/export-readiness', icon: 'clipboard', description: 'Explainable Export Readiness Index (ERI).' },
   { key: 'insights', group: 'intelligence', label: 'Trade Insights', path: '/trade-insights', aliases: ['/export-advisor'], icon: 'globe', description: 'Seasonality and the AI Export Advisor.' },
   { key: 'traceability', group: 'operations', label: 'Traceability', path: '/digital-passport', icon: 'shield', description: 'Tea Digital Passport and QR verification.' },
   { key: 'reports', group: 'operations', label: 'Reports', path: '/reports', icon: 'file', description: 'Download forecast, market and ledger reports.' },
+  { key: 'plantation-hub', group: 'plantation', label: 'Plantation Hub', path: '/plantation-tools', icon: 'grid', description: 'Open the plantation tools hub.' },
+  { key: 'yield-prediction', group: 'plantation', label: 'Yield Prediction', path: '/yield-prediction', icon: 'trend', description: 'Predict plantation yield.' },
+  { key: 'yield-trends', group: 'plantation', label: 'Yield Trends', path: '/yield-trends', icon: 'trend', description: 'Review historical yield and forecast trends by grown type.' },
+  { key: 'harvest-readiness', group: 'plantation', label: 'Harvest Readiness', path: '/harvest-readiness', icon: 'check', description: 'Assess whether a tea harvest is ready.' },
   { key: 'plant-density', group: 'plantation', label: 'Density', path: '/plant-density', icon: 'grid', description: 'Calculate recommended plantation density.' },
   { key: 'plantation-health', group: 'plantation', label: 'Health', path: '/plantation-health', icon: 'leaf', description: 'Analyse tea-plant health from field images.' },
   { key: 'intelligent-harvest-planning', group: 'plantation', label: 'Intelligent Harvest Planning', path: '/intelligent-harvest-planning', icon: 'calendar', description: 'Plan harvest timing using field, image and climate signals.' },
-  { key: 'yield-trends', group: 'plantation', label: 'Yield Prediction', path: '/yield-trends', icon: 'trend', description: 'Review historical yield and forecast trends by grown type.' },
   { key: 'harvest-quality', group: 'plantation', label: 'Harvest Quality', path: '/harvest-quality', icon: 'check', description: 'Assess tea-leaf quality and harvest conditions.' },
   { key: 'settings', group: 'system', label: 'Settings', path: '/settings', icon: 'settings', description: 'Profile, defaults and system status.' },
   { key: 'user-management', group: 'system', label: 'User Management', path: '/user-management', icon: 'user', description: 'Manage accounts, roles and audit activity.' },
@@ -75,6 +79,7 @@ export function matchRoute(path) {
   if (publicPassport) return { key: 'public-passport', publicId: publicPassport[1] }
   if (path === '/login') return { key: 'login' }
   if (path === '/signup') return { key: 'signup' }
+  if (path === '/super-admin-invite') return { key: 'super-admin-invite' }
   if (path === '/welcome') return { key: 'landing' }
   const item = navItems.find((nav) => nav.path === path || nav.aliases?.includes(path))
   if (item) return { key: item.key, item }

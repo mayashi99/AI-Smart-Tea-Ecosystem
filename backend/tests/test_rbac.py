@@ -72,6 +72,30 @@ class RbacPermissionTests(unittest.TestCase):
             self.rbac.require_permission("forecast:view")(self._request())
         self.assertEqual(error.exception.status_code, 401)
 
+    def test_development_guest_is_allowed_only_from_loopback(self):
+        with patch.dict(os.environ, {"APP_ENV": "development", "AUTH_ENABLED": "false"}):
+            user = self.rbac.require_permission("forecast:view")(self._request())
+            self.assertEqual(user["role"], "export_manager")
+            self.assertIsNone(user["id"])
+
+            remote_request = self._request()
+            remote_request.scope["client"] = ("203.0.113.10", 1234)
+            with self.assertRaises(HTTPException) as error:
+                self.rbac.require_permission("forecast:view")(remote_request)
+            self.assertEqual(error.exception.status_code, 401)
+
+    def test_development_guest_cannot_manage_users(self):
+        with patch.dict(os.environ, {"APP_ENV": "development", "AUTH_ENABLED": "false"}):
+            with self.assertRaises(HTTPException) as error:
+                self.rbac.require_permission("users:manage")(self._request())
+            self.assertEqual(error.exception.status_code, 403)
+
+    def test_authentication_cannot_be_disabled_outside_development(self):
+        with patch.dict(os.environ, {"APP_ENV": "production", "AUTH_ENABLED": "false"}):
+            with self.assertRaises(HTTPException) as error:
+                self.rbac.require_permission("forecast:view")(self._request())
+            self.assertEqual(error.exception.status_code, 401)
+
     def test_deactivated_user_session_is_rejected(self):
         token, _ = self.rbac.create_session(self._user_id("disabled@example.com"))
         with self.assertRaises(HTTPException) as error:
