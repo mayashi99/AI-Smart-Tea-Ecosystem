@@ -1,0 +1,72 @@
+{
+  "mae_kg": 1653934.9918356156,
+  "rmse_kg": 2233198.6904066587,
+  "mape": 8.282242605934806,
+  "model": "LSTM (lookback=12, units=32)",
+  "lookback_months": 12,
+  "units": 32,
+  "epochs": 2,
+  "train_months": 108,
+  "test_months": 12,
+  "train_start": "2016-01-01",
+  "train_end": "2024-12-01",
+  "test_start": "2025-01-01",
+  "test_end": "2025-12-01",
+  "validation_start": "2024-01-01",
+  "validation_end": "2024-12-01",
+  "latest_observation": "2025-12-01",
+  "forecast_horizon_months": 12,
+  "framework": "TensorFlow 2.21.0",
+  "prediction_strategy": "recursive 12-month forecast",
+  "feature_columns": [
+    "lagged_export_volume_kg",
+    "target_month_sin",
+    "target_month_cos"
+  ],
+  "validation_candidates": [
+    {
+      "lookback_months": 6,
+      "units": 16,
+      "best_epochs": 3,
+      "validation_mae_kg": 1552218.2380914402,
+      "validation_rmse_kg": 1812909.4936632898,
+      "validation_mape": 7.500437651231258,
+      "test_mae_kg": 2474249.133127511,
+      "test_rmse_kg": 2762662.39681365,
+      "test_mape": 11.609030099656614
+    },
+    {
+      "lookback_months": 6,
+      "units": 32,
+      "best_epochs": 4,
+      "validation_mae_kg": 1551282.7440156182,
+      "validation_rmse_kg": 2080156.5865658082,
+      "validation_mape": 8.227791990596682,
+      "test_mae_kg": 1713552.2766602098,
+      "test_rmse_kg": 2311327.0685551586,
+      "test_mape": 8.585976739856076
+    },
+    {
+      "lookback_months": 12,
+      "units": 16,
+      "best_epochs": 24,
+      "validation_mae_kg": 1957120.5313223654,
+      "validation_rmse_kg": 2071984.2257923968,
+      "validation_mape": 9.786491349592554,
+      "test_mae_kg": 1238251.094896082,
+      "test_rmse_kg": 1729182.4788297054,
+      "test_mape": 6.1651005773421526
+    },
+    {
+      "lookback_months": 12,
+      "units": 32,
+      "best_epochs": 2,
+      "validation_mae_kg": 1261631.539194763,
+      "validation_rmse_kg": 1512322.9811902305,
+      "validation_mape": 6.206011005094803,
+      "test_mae_kg": 1653934.9918356156,
+      "test_rmse_kg": 2233198.6904066587,
+      "test_mape": 8.282242605934806
+    }
+  ]
+}

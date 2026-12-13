@@ -15,6 +15,7 @@ export const rolePageAccess = {
     'market',
     'forecast',
     'usd-forecast',
+    'geopolitical-risk',
     'readiness',
     'insights',
     'traceability',
@@ -33,6 +34,7 @@ export const rolePageAccess = {
     'market',
     'forecast',
     'usd-forecast',
+    'geopolitical-risk',
     'readiness',
     'insights',
     'traceability',
@@ -44,7 +46,7 @@ export const rolePageAccess = {
     'harvest-quality',
   ],
   quality_officer: ['home', 'readiness', 'traceability', 'reports'],
-  data_analyst: ['home', 'dashboard', 'market', 'forecast', 'usd-forecast', 'insights', 'reports'],
+  data_analyst: ['home', 'dashboard', 'market', 'forecast', 'usd-forecast', 'geopolitical-risk', 'insights', 'reports'],
   farmer_seller: [
     'tea-cultivation-guide',
     'home',
@@ -56,7 +58,7 @@ export const rolePageAccess = {
     'yield-trends',
     'harvest-quality',
   ],
-  viewer_buyer: ['home', 'dashboard', 'market', 'forecast', 'usd-forecast', 'insights', 'reports'],
+  viewer_buyer: ['home', 'dashboard', 'market', 'forecast', 'usd-forecast', 'geopolitical-risk', 'insights', 'reports'],
 }
 
 export function canAccessPage(role, pageKey) {

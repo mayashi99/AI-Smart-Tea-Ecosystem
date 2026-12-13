@@ -6,7 +6,7 @@ import teaExportLogo from '../assets/teaexport-logo.png'
 import { Link } from '../components/ui'
 import { navItems } from '../lib/routes'
 import { canAccessPage, navigationForRole, roleLabels } from '../lib/permissions'
-import { useAuth } from '../lib/auth-context'
+import { authEnabled, useAuth } from '../lib/auth-context'
 import { initials, useSettings } from '../lib/settings'
 import { endpoints, useApi } from '../services/api'
 import { pctChange, sum } from '../lib/format'
@@ -78,7 +78,7 @@ export default function AppShell({ activeKey, children, contentClassName = '', n
   const notifications = useNotifications(settings.notifications, user)
   const unread = notifications.filter((item) => !readIds.has(`${item.id}:${item.title}`)).length
   const activeItem = navItems.find((item) => item.key === activeKey)
-  const visibleItems = navigationForRole(navItems, user?.role)
+  const visibleItems = authEnabled ? navigationForRole(navItems, user?.role) : navItems
 
   useEffect(() => {
     document.body.classList.toggle('no-scroll', sidebarOpen)
@@ -162,8 +162,8 @@ export default function AppShell({ activeKey, children, contentClassName = '', n
                   <Link to="/" className="menu-item" onClick={closeMenus}><Icon name="home" size={17} />My workspace</Link>
                   {canAccessPage(user?.role, 'reports') && <Link to="/reports" className="menu-item" onClick={closeMenus}><Icon name="file" size={17} />Reports</Link>}
                   {canAccessPage(user?.role, 'settings') && <Link to="/settings" className="menu-item" onClick={closeMenus}><Icon name="settings" size={17} />Settings</Link>}
-                  {logoutError && <p className="auth-error" role="alert">{logoutError}</p>}
-                  <button type="button" className="menu-item menu-action" onClick={signOut}><Icon name="close" size={17} />Sign out</button>
+                  {authEnabled && logoutError && <p className="auth-error" role="alert">{logoutError}</p>}
+                  {authEnabled && <button type="button" className="menu-item menu-action" onClick={signOut}><Icon name="close" size={17} />Sign out</button>}
                 </div>
               )}
             </div>
