@@ -151,6 +151,19 @@ cd backend
 
 ### Run Backend
 
+Start this API alongside Vite; Component 04 requests are proxied to port 8000.
+For a fresh checkout, install the API runtime dependencies first (training
+dependencies are listed separately in `backend/requirements.txt`):
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+.\.venv\Scripts\python.exe run.py
+```
+
+For subsequent starts:
+
 ```powershell
 cd backend
 .\.venv\Scripts\python.exe run.py

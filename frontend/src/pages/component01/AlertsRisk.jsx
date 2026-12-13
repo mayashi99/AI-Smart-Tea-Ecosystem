@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { ShieldAlert } from '../ui/icons.jsx'
-import { useLanguage } from '../locales/i18n.jsx'
-import { useRemote } from '../hooks/useRemote.js'
-import { Card, EmptyState, ErrorState, LoadingState, SectionHeading, SelectField, percent } from '../ui/Widgets.jsx'
+import { ShieldAlert } from '../../components/Component01/ui/icons.jsx'
+import { useLanguage } from '../../components/Component01/locales/i18n.jsx'
+import { useRemote } from '../../components/Component01/hooks/useRemote.js'
+import { Card, EmptyState, ErrorState, LoadingState, SectionHeading, SelectField, percent } from '../../components/Component01/ui/Widgets.jsx'
 
 const severityColor = (raw) => raw === 'DEMO_HIGH'?'high':raw === 'DEMO_WATCH'?'mid':'low'
 export default function AlertsRisk({blocks,diseases,focusBlock,setFocusBlock,focusDisease,setFocusDisease}) {

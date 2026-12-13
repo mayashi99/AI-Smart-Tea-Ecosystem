@@ -73,8 +73,13 @@ def run(real_cnn=False, screenshot=None, persons=()):
             assert not {'predicted_class', 'top_k', 'heatmap_url', 'overlay_url', 'advisory', 'advanced_advisory'} & body.keys()
             cnn.assert_not_called(); basic.assert_not_called(); advanced.assert_not_called()
             print('PASS generated fixture:', name, body['analysis_status'])
-    # Explicit uncertain branch is tested independently of threshold fixtures.
-    with patch.object(api, 'assess_image', return_value={'analysis_status': 'uncertain'}), \
+    # Generated fixtures are not in the real training allowlist. Confirm that
+    # gate before isolating the downstream uncertain-assessment branch.
+    response = client.post('/api/image/analyze', files={'file': ('fixture.png', fixtures[0][1], 'image/png')})
+    assert response.status_code == 200, response.text
+    assert response.json()['suitability']['reason'] == 'NOT_AN_ORIGINAL_TRAINING_IMAGE', response.json()
+    with patch.object(api, 'check_training_membership', return_value=None), \
+         patch.object(api, 'assess_image', return_value={'analysis_status': 'uncertain'}), \
          patch.object(api, 'explain_leaf_image') as cnn:
         result = client.post('/api/image/analyze', files={'file': ('fixture.png', fixtures[0][1], 'image/png')})
         assert result.json()['analysis_status'] == 'uncertain'

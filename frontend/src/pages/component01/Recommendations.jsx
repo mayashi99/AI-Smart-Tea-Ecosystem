@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { ClipboardCheck, HeartHandshake, Leaf, ShieldCheck, ShieldAlert, Stethoscope, CalendarCheck } from '../ui/icons.jsx'
-import { useLanguage } from '../locales/i18n.jsx'
-import { post } from '../services/api.js'
-import { useRemote } from '../hooks/useRemote.js'
-import { Card, ErrorState, Field, SectionHeading, SectionList, SelectField, StatusToast, percent } from '../ui/Widgets.jsx'
+import { ClipboardCheck, HeartHandshake, Leaf, ShieldCheck, ShieldAlert, Stethoscope, CalendarCheck } from '../../components/Component01/ui/icons.jsx'
+import { useLanguage } from '../../components/Component01/locales/i18n.jsx'
+import { post } from '../../components/Component01/services/api.js'
+import { useRemote } from '../../components/Component01/hooks/useRemote.js'
+import { Card, ErrorState, Field, SectionHeading, SectionList, SelectField, StatusToast, percent } from '../../components/Component01/ui/Widgets.jsx'
 export default function Recommendations({latestImage,blocks,focusBlock,focusDisease}) {
   const {t,diseaseName}=useLanguage()
   const classes=useRemote('/api/image/advisory/classes')

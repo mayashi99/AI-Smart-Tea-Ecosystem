@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { ChartNoAxesCombined, RefreshCcw } from '../ui/icons.jsx'
-import { useLanguage } from '../locales/i18n.jsx'
-import { get } from '../services/api.js'
-import { useRemote } from '../hooks/useRemote.js'
-import { Card, ErrorState, LoadingState, SectionHeading, SelectField, StatusToast } from '../ui/Widgets.jsx'
-import ForecastPanels from '../ui/ForecastPanels.jsx'
+import { ChartNoAxesCombined, RefreshCcw } from '../../components/Component01/ui/icons.jsx'
+import { useLanguage } from '../../components/Component01/locales/i18n.jsx'
+import { get } from '../../components/Component01/services/api.js'
+import { useRemote } from '../../components/Component01/hooks/useRemote.js'
+import { Card, ErrorState, LoadingState, SectionHeading, SelectField, StatusToast } from '../../components/Component01/ui/Widgets.jsx'
+import ForecastPanels from '../../components/Component01/ui/ForecastPanels.jsx'
 
 export default function SpreadForecast({blocks,diseases,forecast,setForecast,focusBlock,setFocusBlock,focusDisease,setFocusDisease,navigate}) {
   const {t,diseaseName}=useLanguage()

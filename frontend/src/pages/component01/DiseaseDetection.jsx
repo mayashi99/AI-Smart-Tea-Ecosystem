@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Camera, CircleCheck, ArrowRight, UploadCloud, Sparkles } from '../ui/icons.jsx'
-import { useLanguage } from '../locales/i18n.jsx'
-import { Card, SectionHeading, StatusToast, percent } from '../ui/Widgets.jsx'
-import { assetUrl, uploadImage } from '../services/api.js'
+import { Camera, CircleCheck, ArrowRight, UploadCloud, Sparkles } from '../../components/Component01/ui/icons.jsx'
+import { useLanguage } from '../../components/Component01/locales/i18n.jsx'
+import { Card, SectionHeading, StatusToast, percent } from '../../components/Component01/ui/Widgets.jsx'
+import { assetUrl, uploadImage } from '../../components/Component01/services/api.js'
 
 export default function DiseaseDetection({navigate, latestImage, setLatestImage}) {
   const {t,diseaseName}=useLanguage()

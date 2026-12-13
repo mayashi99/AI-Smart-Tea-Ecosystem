@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
-import { ArrowRight, CloudRain, Leaf, Map, ShieldAlert, Wind } from '../ui/icons.jsx'
+import { ArrowRight, CloudRain, Leaf, Map, ShieldAlert, Wind } from '../../components/Component01/ui/icons.jsx'
 import { AreaChart, Area, ResponsiveContainer, CartesianGrid, XAxis, YAxis, Tooltip } from 'recharts'
-import { useLanguage } from '../locales/i18n.jsx'
-import { useRemote } from '../hooks/useRemote.js'
-import { Card, SectionHeading, KpiCard, LoadingState, ErrorState, EmptyState, ActionLink, numberOrDash, percent } from '../ui/Widgets.jsx'
+import { useLanguage } from '../../components/Component01/locales/i18n.jsx'
+import { useRemote } from '../../components/Component01/hooks/useRemote.js'
+import { Card, SectionHeading, KpiCard, LoadingState, ErrorState, EmptyState, ActionLink, numberOrDash, percent } from '../../components/Component01/ui/Widgets.jsx'
 
 export default function Dashboard({navigate,blocks,diseases,setFocusBlock}) {
   const {t} = useLanguage()

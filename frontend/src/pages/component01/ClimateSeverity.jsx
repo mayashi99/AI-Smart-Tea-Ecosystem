@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { CloudRain, Droplets, Thermometer, Leaf } from '../ui/icons.jsx'
+import { CloudRain, Droplets, Thermometer, Leaf } from '../../components/Component01/ui/icons.jsx'
 import { AreaChart, Area, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { useLanguage } from '../locales/i18n.jsx'
-import { useRemote } from '../hooks/useRemote.js'
-import { Card, EmptyState, ErrorState, KpiCard, LoadingState, SectionHeading, SelectField, numberOrDash, percent } from '../ui/Widgets.jsx'
+import { useLanguage } from '../../components/Component01/locales/i18n.jsx'
+import { useRemote } from '../../components/Component01/hooks/useRemote.js'
+import { Card, EmptyState, ErrorState, KpiCard, LoadingState, SectionHeading, SelectField, numberOrDash, percent } from '../../components/Component01/ui/Widgets.jsx'
 
 export default function ClimateSeverity({blocks,diseases}) {
   const {t,diseaseName} = useLanguage()

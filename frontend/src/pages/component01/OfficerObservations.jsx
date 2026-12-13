@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { Save, Eye, AlertTriangle } from '../ui/icons.jsx'
-import { useLanguage } from '../locales/i18n.jsx'
-import { post } from '../services/api.js'
-import { useRemote } from '../hooks/useRemote.js'
-import { Card, EmptyState, ErrorState, Field, LoadingState, SectionHeading, SelectField, StatusToast, numberOrDash, percent } from '../ui/Widgets.jsx'
-import ForecastPanels from '../ui/ForecastPanels.jsx'
+import { Save, Eye, AlertTriangle } from '../../components/Component01/ui/icons.jsx'
+import { useLanguage } from '../../components/Component01/locales/i18n.jsx'
+import { post } from '../../components/Component01/services/api.js'
+import { useRemote } from '../../components/Component01/hooks/useRemote.js'
+import { Card, EmptyState, ErrorState, Field, LoadingState, SectionHeading, SelectField, StatusToast, numberOrDash, percent } from '../../components/Component01/ui/Widgets.jsx'
+import ForecastPanels from '../../components/Component01/ui/ForecastPanels.jsx'
 
 export default function OfficerObservations({blocks,diseases,forecast,setForecast,focusBlock,setFocusBlock,focusDisease,setFocusDisease}) {
   const {t,diseaseName}=useLanguage()
