@@ -68,8 +68,6 @@ export default function HarvestForecast({ api, location, today }) {
           {day.thunderstorm && <p className="[&]:text-[#956222]">Thunderstorms forecast</p>}
           {!day.complete && <p className="[&]:text-[#956222]">Incomplete forecast</p>}
         </article>)}</div>
-        <details className="mt-[18px] text-[#64766e] text-[11px] leading-[1.8] [&_summary]:cursor-pointer [&_summary]:text-[#37694f] [&_summary]:font-[600] [&_summary:focus-visible]:[outline:2px_solid_#087653] [&_summary:focus-visible]:outline-offset-[3px] [&_p]:m-[8px_0_0]"><summary>How is the day selected?</summary><p>{forecast.method}</p><p>This is a weather comparison, not a guarantee of harvesting conditions. Confirm leaf readiness and field conditions before harvesting.</p></details>
-        <p className="hp-weather-note m-[15px_0_0] text-[10px] leading-[1.8] text-[#64766e] [&_a]:text-[#285d43] [&_a]:underline [&_a]:[text-underline-offset:2px]">Source: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Forecasts can change. Updated {new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Colombo" }).format(new Date(forecast.updated_at))} (Sri Lanka time).</p>
       </>}
     </div>
   </section>;

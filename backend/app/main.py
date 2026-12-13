@@ -33,10 +33,7 @@ from app.components.component3.api import (
 )
 
 # Component 04 (Export Intelligence & Price/Demand Forecasting)
-try:
-    from app.api.component04 import router as component04_router
-except ImportError:
-    from app.components.component04.api import router as component04_router
+from app.api.component04 import router as component04_router
 
 
 # ============================================================

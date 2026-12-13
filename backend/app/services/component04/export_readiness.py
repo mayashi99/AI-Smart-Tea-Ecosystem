@@ -1,8 +1,8 @@
 """Explainable Export Readiness Index based on forecast evidence and exporter inputs."""
-import json
 from pathlib import Path
 
-import pandas as pd
+from app.services.component04 import data_source
+
 
 
 DATA_DIR = Path(__file__).resolve().parents[3] / "ml" / "datasets" / "processed" / "component04"
@@ -12,12 +12,12 @@ def calculate_export_readiness(payload: dict) -> dict:
     metrics_path = DATA_DIR / "export_demand_metrics.json"
     forecast_path = DATA_DIR / "export_demand_forecast.csv"
     history_path = DATA_DIR / "export_demand_monthly.csv"
-    if not all(path.exists() for path in (metrics_path, forecast_path, history_path)):
+    if not all(data_source.exists(path) for path in (metrics_path, forecast_path, history_path)):
         raise FileNotFoundError("Train the export-demand forecast before calculating ERI.")
 
-    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
-    forecast = pd.read_csv(forecast_path)
-    history = pd.read_csv(history_path)
+    metrics = data_source.read_json(metrics_path)
+    forecast = data_source.read_csv(forecast_path)
+    history = data_source.read_csv(history_path)
     forecast_total = float(forecast["forecast_export_volume_kg"].sum())
     latest_year = history.tail(12)
     recent_total = float(latest_year["export_volume_kg"].sum())

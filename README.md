@@ -842,4 +842,38 @@ distribution.
 >>>>>>> 2c68846819ffcb209c73142239027eaef3ac089f
 =======
 >>>>>>> 5cb2469d905f3650c0204604d25309ee3b29c2c3
+<<<<<<< HEAD
+
+
+### Component 04 datasets hosted on Google Drive
+
+Set `COMPONENT04_DRIVE_FOLDER_ID=191vw2DyMben_q5A-rHbZ70yOFdlCUpSs`
+in the repository `.env` or `backend/.env`, then start `backend/run.py`.
+The backend finds `datasets/processed/component04` inside the shared folder.
+A direct ID or URL for the processed Component 04 folder also works.
+The folder and its files must allow **Anyone with the link — Viewer** access.
+
+Auction price, zone intelligence, export-demand forecasts, export-readiness
+calculations, and advisor forecast context read CSV/JSON artifacts from Drive.
+No dataset or forecast file is saved to local disk. Folder listings and file
+contents are cached in server memory for 15 minutes. The first request can
+take longer while downloading; restarting the server clears the cache.
+Keep published processed files from the same training run together. Updated
+contents and newly uploaded filenames are discovered after the cache expires.
+
+`COMPONENT04_EXPORT_HISTORY_FILE_ID` remains the separate **XLSX file ID** for
+country export history used by Global Trade Risk and the export FOB history
+chart. It is not the folder ID or the source of growing-zone auction forecasts.
+
+The shared folder currently has auction and demand outputs but no
+`usd_forecasting` outputs. To enable USD/LKR forecasts, publish that subfolder
+under `datasets/processed/component04` with `forecast_metadata.json`,
+`model_comparison.csv`, and `ridge/` and `extra_trees/` each containing
+`forecast.csv` and `test_predictions.csv`.
+
+Unset `COMPONENT04_DRIVE_FOLDER_ID` to use the original local-file mode.
+Passport ledger/auth records and advisor knowledge documents keep their
+existing storage; this setting controls published datasets and model outputs.
+=======
 >>>>>>> 214f140622a4195e1a093f77c9498316ee6b27ed
+>>>>>>> dccb13af4bbd1a06f104c34b09a6ab2586029b20

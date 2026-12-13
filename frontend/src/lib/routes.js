@@ -21,6 +21,7 @@ export const navItems = [
   { key: 'insights', group: 'intelligence', label: 'Trade Insights', path: '/trade-insights', aliases: ['/export-advisor'], icon: 'globe', description: 'Seasonality and the AI Export Advisor.' },
   { key: 'traceability', group: 'operations', label: 'Traceability', path: '/digital-passport', icon: 'shield', description: 'Tea Digital Passport and QR verification.' },
   { key: 'reports', group: 'operations', label: 'Reports', path: '/reports', icon: 'file', description: 'Download forecast, market and ledger reports.' },
+  { key: 'tea-cultivation-guide', group: 'plantation', label: 'Tea Cultivation Guide', path: '/tea-cultivation-guide', icon: 'leaf', description: 'Explore tea cultivation tools and field planning.' },
   { key: 'plantation-hub', group: 'plantation', label: 'Plantation Hub', path: '/plantation-tools', icon: 'grid', description: 'Open the plantation tools hub.' },
   { key: 'yield-prediction', group: 'plantation', label: 'Yield Prediction', path: '/yield-prediction', icon: 'trend', description: 'Predict plantation yield.' },
   { key: 'yield-trends', group: 'plantation', label: 'Yield Trends', path: '/yield-trends', icon: 'trend', description: 'Review historical yield and forecast trends by grown type.' },
@@ -34,6 +35,7 @@ export const navItems = [
 ]
 
 export const component02Routes = [
+  { key: 'tea-cultivation-guide', label: 'Tea Cultivation Guide', path: '/tea-cultivation-guide' },
   { key: 'plantation-hub', label: 'Plantation Hub', path: '/plantation-tools' },
   { key: 'yield-prediction', label: 'Yield Prediction', path: '/yield-prediction' },
   { key: 'yield-trends', label: 'Yield Prediction', path: '/yield-trends' },

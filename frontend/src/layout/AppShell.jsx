@@ -170,7 +170,6 @@ export default function AppShell({ activeKey, children, contentClassName = '', n
           </div>
         </header>
         <main className="page" id="main-content">{children}</main>
-        <footer className="app-footer">© {new Date().getFullYear()} CeylonTea IQ · Planning intelligence for Sri Lankan tea exporters. Forecasts are model estimates, not guarantees.</footer>
       </div>
     </div>
   )
