@@ -843,6 +843,9 @@ distribution.
 =======
 >>>>>>> 5cb2469d905f3650c0204604d25309ee3b29c2c3
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 6f4bb6bf122a610890e313fec54959084b9ff03b
 
 
 ### Component 04 datasets hosted on Google Drive
@@ -874,6 +877,9 @@ under `datasets/processed/component04` with `forecast_metadata.json`,
 Unset `COMPONENT04_DRIVE_FOLDER_ID` to use the original local-file mode.
 Passport ledger/auth records and advisor knowledge documents keep their
 existing storage; this setting controls published datasets and model outputs.
+<<<<<<< HEAD
 =======
 >>>>>>> 214f140622a4195e1a093f77c9498316ee6b27ed
 >>>>>>> dccb13af4bbd1a06f104c34b09a6ab2586029b20
+=======
+>>>>>>> 6f4bb6bf122a610890e313fec54959084b9ff03b
