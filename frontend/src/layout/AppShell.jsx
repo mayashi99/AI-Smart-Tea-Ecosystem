@@ -78,7 +78,8 @@ export default function AppShell({ activeKey, children, contentClassName = '', n
   const notifications = useNotifications(settings.notifications, user)
   const unread = notifications.filter((item) => !readIds.has(`${item.id}:${item.title}`)).length
   const activeItem = navItems.find((item) => item.key === activeKey)
-  const visibleItems = authEnabled ? navigationForRole(navItems, user?.role) : navItems
+  const sidebarItems = navItems.filter((item) => !['yield-prediction', 'harvest-readiness', 'plantation-hub'].includes(item.key))
+  const visibleItems = authEnabled ? navigationForRole(sidebarItems, user?.role) : sidebarItems
 
   useEffect(() => {
     document.body.classList.toggle('no-scroll', sidebarOpen)

@@ -294,8 +294,6 @@ export default function IntelligentHarvestPlanning() {
                 </div>
                 {validatingPhotos && <p role="status">Checking photos for tea leaves…</p>}
                 {photoError && <div className="p-[16px_20px] bg-[#fff4f0] [border:1px_solid_#f1cabe] text-[#9a3d2c] rounded-[12px] mt-[20px] text-[12px] [&_p]:m-[5px_0_0] [&_p]:[overflow-wrap:anywhere]" role="alert"><strong>Please check your photos.</strong><p>{photoError}</p></div>}
-                <div className="flex gap-[10px] pt-[22px] mt-[22px] [border-top:1px_solid_#edf1ee] [&_>_svg]:w-[18px] [&_>_svg]:h-[18px] [&_>_svg]:shrink-0 [&_>_svg]:text-[#6c927d] [&_strong]:block [&_strong]:text-[11px] [&_strong]:font-[650] [&_strong]:text-[#3d5c4e] [&_ul]:m-[9px_0_0] [&_ul]:pl-[13px] [&_ul]:text-[#64766e] [&_ul]:text-[11px] [&_ul]:leading-[1.8] [&_li_+_li]:mt-[4px]"><PlanningIcon /><div><strong>For a more useful assessment</strong><ul><li>Keep tea leaves clear and in focus.</li><li>Use natural light and avoid deep shadows.</li><li>Include different areas of the same field.</li></ul></div></div>
-                <div className="flex items-center gap-[10px] mt-[22px] p-[13px] rounded-[9px] bg-[#f2f6f3] [&_svg]:w-[20px] [&_svg]:shrink-0 [&_svg]:text-[#5d8a73] [&_p]:m-[0] [&_p]:text-[11px] [&_p]:leading-[1.6] [&_p]:text-[#64766e] [&_strong]:font-[600] [&_strong]:text-[#3d5c4e]"><PlanningIcon type="chart" /><p>All photos contribute to <strong>one overall readiness score.</strong></p></div>
               </section>
 
               <div className="grid gap-[20px] min-w-[0]">
