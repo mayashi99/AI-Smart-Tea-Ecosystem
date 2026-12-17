@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import CameraCapture from '../../../components/CameraCapture'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '' : 'http://127.0.0.1:8000')
 // Representative town coordinates, not individual plantation GPS positions.
@@ -382,6 +383,9 @@ function PlantHealth() {
                     <p className="mt-3 text-xs font-medium text-slate-400">Clear tea leaf or tea plantation photos · JPG, PNG or WEBP · up to 5 images, 10 MB each</p>
                   </label>
                 )}
+                <div className="mt-3">
+                  <CameraCapture disabled={loading || validatingImages || selectedFiles.length >= 5} onCapture={(file) => setImages([...selectedFiles, file])} />
+                </div>
                 <input ref={fileInputRef} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" className="sr-only" id="plantation-image" multiple disabled={loading} onChange={(event) => { setImages(event.target.files); event.target.value = '' }} type="file" />
               </div>
               <div className="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1">

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import CameraCapture from "../../../components/CameraCapture";
 import { analyseHarvestPhotos, MAX_PHOTOS, summarizeHarvestReadiness, validatePhotoSelection, validateTeaPhotos } from "./harvestPhotos";
 import { emptyClimate, fetchPlanningClimate, getSriLankaDate, harvestPeriod } from "./planningClimate";
 import HarvestForecast from "./HarvestForecast";
@@ -62,6 +63,10 @@ export default function IntelligentHarvestPlanning() {
   async function handleImageChange(event) {
     const files = Array.from(event.target.files || []);
     event.target.value = "";
+    await addPhotos(files);
+  }
+
+  async function addPhotos(files) {
     if (!files.length || loading || validationController.current) return;
     clearResults();
     setPhotoError("");
@@ -291,6 +296,9 @@ export default function IntelligentHarvestPlanning() {
                       <PlanningIcon type="upload" /><strong>Add more photos</strong><small>{MAX_PHOTOS - photos.length} slots available</small>
                     </label> : <p className="shrink-0 m-[0] p-[10px] rounded-[8px] bg-[#f0f6f2] text-[#64766e] text-[11px] leading-[1.6] text-center">All 10 photo slots filled. Remove a photo to add another.</p>}
                   </div>}
+                </div>
+                <div className="mt-3">
+                  <CameraCapture disabled={loading || validatingPhotos || photos.length >= MAX_PHOTOS} onCapture={(file) => addPhotos([file])} />
                 </div>
                 {validatingPhotos && <p role="status">Checking photos for tea leaves…</p>}
                 {photoError && <div className="p-[16px_20px] bg-[#fff4f0] [border:1px_solid_#f1cabe] text-[#9a3d2c] rounded-[12px] mt-[20px] text-[12px] [&_p]:m-[5px_0_0] [&_p]:[overflow-wrap:anywhere]" role="alert"><strong>Please check your photos.</strong><p>{photoError}</p></div>}

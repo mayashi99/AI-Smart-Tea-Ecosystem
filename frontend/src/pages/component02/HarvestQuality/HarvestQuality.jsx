@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import CameraCapture from '../../../components/CameraCapture';
 import { CLIMATE_LOCATIONS, getSriLankaDate, harvestPeriod, mapClimateResponse } from '../IntelligentHarvestPlanning/planningClimate';
 import { summarizeHarvestReadiness, validateTeaPhotos } from '../IntelligentHarvestPlanning/harvestPhotos';
 import { assessQuality } from './qualityAssessment';
@@ -172,6 +173,9 @@ export default function HarvestQuality() {
               <strong>Give your harvest a closer look</strong><p>Drag and drop your plantation photos here</p>
               <button className="text-[11px] font-[650] text-[#45653e] bg-[white] [border:1px_solid_#d9e2d2] rounded-[7px] p-[8px_15px] m-[13px_0] cursor-pointer flex gap-[15px] [&:hover]:bg-[#f0f5eb]" type="button" onClick={() => fileInput.current.click()}>Browse images <span>↗</span></button>
               <small>JPG, PNG or WEBP · Up to 10 MB per image</small>
+            </div>
+            <div className="mt-3">
+              <CameraCapture disabled={loading || validatingImages || files.length >= 5} onCapture={(file) => selectImages([...files, file])} />
             </div>
             {files.length > 0 && <div className="flex gap-[10px] mt-[13px] flex-wrap [&>div]:relative [&>div]:w-[82px] [&>div]:min-w-[0] [&_img]:h-[65px] [&_img]:w-[82px] [&_img]:object-cover [&_img]:rounded-[8px] [&_button]:absolute [&_button]:right-[3px] [&_button]:top-[3px] [&_button]:[border:0] [&_button]:rounded-[50%] [&_button]:w-[20px] [&_button]:h-[20px] [&_button]:bg-[white] [&_button]:text-[#455a45] [&_button]:cursor-pointer [&_span]:block [&_span]:text-[9px] [&_span]:overflow-hidden [&_span]:whitespace-nowrap [&_span]:text-ellipsis [&_span]:mt-[4px] [&_span]:text-[#7e8d7c]">{files.map((file, index) => <div key={`${file.name}-${index}`}><ImagePreview file={file} /><button type="button" aria-label={`Remove ${file.name}`} onClick={() => { setFiles(files.filter((_, i) => i !== index)); setResult(null); }}>×</button><span title={file.name}>{file.name}</span></div>)}</div>}
             {validatingImages && <p role="status" className="text-[10px] text-[#8a948a] mt-[11px] leading-[1.7]">Checking images for tea leaves…</p>}
