@@ -549,8 +549,6 @@ config.bat
 <<<<<<< HEAD
 
 # Local environment credentials
-.env
-.env.*
 !.env.example
 !.env.*.example
 =======
