@@ -34,6 +34,25 @@ class ImageValidationRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result, {'success': True})
             validate.assert_called_once_with(b'tea', 'tea.jpg')
 
+    async def test_assessment_validates_all_ten_images_before_inference(self):
+        files = [UploadFile(BytesIO(b'tea'), filename=f'tea-{index}.jpg') for index in range(10)]
+        with patch.object(api, 'validate_tea_image', side_effect=[None] * 9 + [HTTPException(422, 'Not tea')]) as validate, \
+                patch.object(api.model, 'predict') as predict:
+            with self.assertRaises(HTTPException) as error:
+                await api.assess_plantation(files=files, file=None)
+            self.assertEqual(error.exception.status_code, 422)
+            self.assertEqual(validate.call_count, 10)
+            predict.assert_not_called()
+
+    async def test_assessment_rejects_more_than_ten_images_before_validation(self):
+        files = [UploadFile(BytesIO(b'tea'), filename=f'tea-{index}.jpg') for index in range(11)]
+        with patch.object(api, 'validate_tea_image') as validate:
+            with self.assertRaises(HTTPException) as error:
+                await api.assess_plantation(files=files, file=None)
+            self.assertEqual(error.exception.status_code, 400)
+            self.assertIn('maximum of 10', error.exception.detail)
+            validate.assert_not_called()
+
     async def test_upload_validation_rejects_empty_batch(self):
         result = await api.validate_images([])
         self.assertEqual(result.status_code, 200)

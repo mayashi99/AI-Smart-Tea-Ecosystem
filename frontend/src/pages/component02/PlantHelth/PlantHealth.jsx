@@ -384,7 +384,8 @@ function PlantHealth() {
                   </label>
                 )}
                 <div className="mt-3">
-                  <CameraCapture disabled={loading || validatingImages || selectedFiles.length >= 5} onCapture={(file) => setImages([...selectedFiles, file])} />
+                  <CameraCapture disabled={loading || validatingImages || selectedFiles.length >= 5} maxPhotos={5} existingCount={selectedFiles.length} onCaptureBatch={(files) => setImages([...selectedFiles, ...files])} />
+                  <p className="mt-2 text-xs text-slate-500">Capture up to 5 photos in one session, then choose Use Photos to add them to your assessment.</p>
                 </div>
                 <input ref={fileInputRef} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" className="sr-only" id="plantation-image" multiple disabled={loading} onChange={(event) => { setImages(event.target.files); event.target.value = '' }} type="file" />
               </div>

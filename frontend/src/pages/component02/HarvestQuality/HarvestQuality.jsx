@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import CameraCapture from '../../../components/CameraCapture';
 import { CLIMATE_LOCATIONS, getSriLankaDate, harvestPeriod, mapClimateResponse } from '../IntelligentHarvestPlanning/planningClimate';
-import { summarizeHarvestReadiness, validateTeaPhotos } from '../IntelligentHarvestPlanning/harvestPhotos';
+import { MAX_PHOTOS, summarizeHarvestReadiness, validateTeaPhotos } from '../IntelligentHarvestPlanning/harvestPhotos';
 import { assessQuality } from './qualityAssessment';
 const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const GROWN_TYPES = { 'HIGH grown': ['Nuwara Eliya', 'Dimbula', 'Uva'], 'MID grown': ['Badulla', 'Kandy', 'Matale', 'Nawalapitiya'], 'LOW grown': ['Galle', 'Kalutara', 'Kegalle', 'Matara', 'Ratnapura'] };
@@ -53,8 +53,8 @@ export default function HarvestQuality() {
   async function selectImages(selected) {
     if (loading || imageValidation.current || !selected.length) return;
     setFiles([]); setResult(null); setError(''); setImageError('');
-    if (selected.length > 5 || selected.some(file => !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || !file.size || file.size > 10 * 1024 * 1024)) {
-      setImageError('Choose up to 5 JPG, PNG or WEBP images, no larger than 10 MB each.');
+    if (selected.length > MAX_PHOTOS || selected.some(file => !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || !file.size || file.size > 10 * 1024 * 1024)) {
+      setImageError(`Choose up to ${MAX_PHOTOS} JPG, PNG or WEBP images, no larger than 10 MB each.`);
       return;
     }
     const controller = new AbortController();
@@ -82,8 +82,8 @@ export default function HarvestQuality() {
     if (loading || imageValidation.current || imageError) return;
     setResult(null);
     setError('');
-    if (!files.length || files.length > 5 || files.some(file => !/\.(jpg|jpeg|png|webp)$/i.test(file.name) || file.size === 0 || file.size > 10 * 1024 * 1024)) {
-      setError('Upload 1–5 non-empty JPG, PNG or WEBP plantation images, up to 10 MB each.');
+    if (!files.length || files.length > MAX_PHOTOS || files.some(file => !/\.(jpg|jpeg|png|webp)$/i.test(file.name) || file.size === 0 || file.size > 10 * 1024 * 1024)) {
+      setError(`Upload 1–${MAX_PHOTOS} non-empty JPG, PNG or WEBP plantation images, up to 10 MB each.`);
       return;
     }
     if (!Number.isFinite(Number(acres)) || Number(acres) <= 0) { setError('Enter a plantation area greater than zero.'); return; }
@@ -166,16 +166,17 @@ export default function HarvestQuality() {
               <div><label htmlFor="quality-acres">Plantation area</label><div className="relative [&_input]:pr-[55px]! [&>span]:absolute [&>span]:right-[12px] [&>span]:top-[15px] [&>span]:text-[10px] [&>span]:text-[#819080] [&>span]:pointer-events-none"><input id="quality-acres" type="number" min="0.01" step="any" required value={acres} onChange={event => { setAcres(event.target.value); setResult(null); }} /><span>acres</span></div></div>
             </div>
             <p className="text-[10px] text-[#8a948a] mt-[11px] leading-[1.7]">Today’s assessment · Sri Lanka time · Weather uses town coordinates.</p>
-            <div className="flex items-center justify-between mt-[24px] [&>span]:text-[10px] [&>span]:text-[#8b9789]"><label htmlFor="quality-images">Plantation images</label><span>{files.length} / 5 images</span></div>
+            <div className="flex items-center justify-between mt-[24px] [&>span]:text-[10px] [&>span]:text-[#8b9789]"><label htmlFor="quality-images">Plantation images</label><span>{files.length} / {MAX_PHOTOS} images</span></div>
             <div className={`flex flex-col items-center justify-center text-center min-h-[213px] p-[22px_16px] [border:1.5px_dashed_#cbd8c7] rounded-[12px] bg-[#fafcf8] [transition:background_.2s,border-color_.2s] [&.hq-dragging]:bg-[#eaf3e5] [&.hq-dragging]:[border-color:#57854c] [&:focus-within]:[outline:2px_solid_#72996a] [&:focus-within]:outline-offset-[3px] [&_strong]:text-[12px] [&_strong]:font-[600] [&_p]:text-[11px] [&_p]:text-[#8a9486] [&_p]:mt-[5px] [&_small]:text-[9px] [&_small]:text-[#899580] ${dragging ? "hq-dragging" : ""}`} aria-busy={validatingImages} onDragOver={event => { event.preventDefault(); if (!loading && !validatingImages) setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={event => { event.preventDefault(); setDragging(false); selectImages(Array.from(event.dataTransfer.files)); }}>
               <input ref={fileInput} id="quality-images" type="file" accept=".jpg,.jpeg,.png,.webp" multiple className="sr-only" onChange={event => { selectImages(Array.from(event.target.files || [])); event.target.value = ''; }} />
               <span className="w-[43px] h-[43px] grid place-items-center rounded-[12px] bg-[#eef3e8] text-[#6c8b55] mb-[12px]"><QualityIcon name="upload" size={25} /></span>
               <strong>Give your harvest a closer look</strong><p>Drag and drop your plantation photos here</p>
               <button className="text-[11px] font-[650] text-[#45653e] bg-[white] [border:1px_solid_#d9e2d2] rounded-[7px] p-[8px_15px] m-[13px_0] cursor-pointer flex gap-[15px] [&:hover]:bg-[#f0f5eb]" type="button" onClick={() => fileInput.current.click()}>Browse images <span>↗</span></button>
-              <small>JPG, PNG or WEBP · Up to 10 MB per image</small>
+              <small>Up to {MAX_PHOTOS} images · JPG, PNG or WEBP · Up to 10 MB per image</small>
             </div>
             <div className="mt-3">
-              <CameraCapture disabled={loading || validatingImages || files.length >= 5} onCapture={(file) => selectImages([...files, file])} />
+              <CameraCapture disabled={loading || validatingImages || files.length >= MAX_PHOTOS} maxPhotos={MAX_PHOTOS} existingCount={files.length} onCaptureBatch={(captured) => selectImages([...files, ...captured])} />
+              <p className="mt-2 text-xs text-slate-500">Capture up to 10 photos in one session, then choose Use Photos to add them to your quality check.</p>
             </div>
             {files.length > 0 && <div className="flex gap-[10px] mt-[13px] flex-wrap [&>div]:relative [&>div]:w-[82px] [&>div]:min-w-[0] [&_img]:h-[65px] [&_img]:w-[82px] [&_img]:object-cover [&_img]:rounded-[8px] [&_button]:absolute [&_button]:right-[3px] [&_button]:top-[3px] [&_button]:[border:0] [&_button]:rounded-[50%] [&_button]:w-[20px] [&_button]:h-[20px] [&_button]:bg-[white] [&_button]:text-[#455a45] [&_button]:cursor-pointer [&_span]:block [&_span]:text-[9px] [&_span]:overflow-hidden [&_span]:whitespace-nowrap [&_span]:text-ellipsis [&_span]:mt-[4px] [&_span]:text-[#7e8d7c]">{files.map((file, index) => <div key={`${file.name}-${index}`}><ImagePreview file={file} /><button type="button" aria-label={`Remove ${file.name}`} onClick={() => { setFiles(files.filter((_, i) => i !== index)); setResult(null); }}>×</button><span title={file.name}>{file.name}</span></div>)}</div>}
             {validatingImages && <p role="status" className="text-[10px] text-[#8a948a] mt-[11px] leading-[1.7]">Checking images for tea leaves…</p>}

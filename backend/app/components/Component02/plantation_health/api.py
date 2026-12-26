@@ -1271,10 +1271,10 @@ async def assess_plantation(
             detail="Please upload at least one plantation image."
         )
 
-    if len(uploaded_files) > 5:
+    if len(uploaded_files) > 10:
         raise HTTPException(
             status_code=400,
-            detail="You can upload a maximum of 5 plantation images."
+            detail="You can upload a maximum of 10 plantation images."
         )
 
     temp_paths = []

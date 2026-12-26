@@ -298,7 +298,8 @@ export default function IntelligentHarvestPlanning() {
                   </div>}
                 </div>
                 <div className="mt-3">
-                  <CameraCapture disabled={loading || validatingPhotos || photos.length >= MAX_PHOTOS} onCapture={(file) => addPhotos([file])} />
+                  <CameraCapture disabled={loading || validatingPhotos || photos.length >= MAX_PHOTOS} maxPhotos={MAX_PHOTOS} existingCount={photos.length} onCaptureBatch={addPhotos} />
+                  <p className="mt-2 text-xs text-slate-500">Capture up to 10 photos in one session, then choose Use Photos to add them to your harvest plan.</p>
                 </div>
                 {validatingPhotos && <p role="status">Checking photos for tea leaves…</p>}
                 {photoError && <div className="p-[16px_20px] bg-[#fff4f0] [border:1px_solid_#f1cabe] text-[#9a3d2c] rounded-[12px] mt-[20px] text-[12px] [&_p]:m-[5px_0_0] [&_p]:[overflow-wrap:anywhere]" role="alert"><strong>Please check your photos.</strong><p>{photoError}</p></div>}
